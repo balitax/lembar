@@ -800,3 +800,10 @@ body:has(.app.focus-mode) .klip { display: none; }
 .pp-page { width: var(--page-w) !important; max-width: none !important; }
 .pp-page .editor { min-width: 0; overflow-wrap: anywhere; }
 .pp__pages { justify-content: safe center; }
+
+/* tabel selalu muat di lebar halaman: abaikan lebar tetap (px/pt) bawaan hasil tempel atau impor DOCX/HTML */
+.editor table, .pp-page .editor table { width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin-left: 0 !important; margin-right: 0 !important; table-layout: fixed; }
+.editor table col, .editor table colgroup { width: auto !important; }
+.editor table td, .editor table th { width: auto !important; max-width: none !important; min-width: 0 !important; overflow-wrap: anywhere; word-break: normal; }
+.editor table img { max-width: 100% !important; height: auto !important; }
+.editor table pre { white-space: pre-wrap; overflow-wrap: anywhere; }
