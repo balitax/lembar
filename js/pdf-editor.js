@@ -21,6 +21,7 @@ L.pdf = (() => {
   const NS = "http://www.w3.org/2000/svg";
   const SHAPES = ["rect", "ellipse"], LINES = ["line", "arrow"];
   const changed = () => !!state && (anns.length > 0 || state.dirty || !!state.wm);
+  const STAMP_EN = { DISETUJUI: "APPROVED", DITOLAK: "REJECTED", LUNAS: "PAID", RAHASIA: "CONFIDENTIAL", DRAFT: "DRAFT", SALINAN: "COPY" };
   const STAMP_COLORS = { DISETUJUI: "#1E8E5A", LUNAS: "#1E8E5A", DITOLAK: "#C93B3B", RAHASIA: "#C93B3B", DRAFT: "#6B737D", SALINAN: "#2156C9" };
 
   const color = () => $("#pdfColor").value;
@@ -908,7 +909,8 @@ L.pdf = (() => {
     if (stp && state) {
       closeMenu();
       setTool("stamp");
-      pendingStamp = { text: stp.dataset.stamp, color: STAMP_COLORS[stp.dataset.stamp] || "#C93B3B" };
+      const key = stp.dataset.stamp, lg = L.i18n.lang;
+      pendingStamp = { text: lg === "id" ? key : (STAMP_EN[key] || key), color: STAMP_COLORS[key] || "#C93B3B" };
       toast(`Klik di halaman untuk menempatkan stempel "${pendingStamp.text}"`);
       return;
     }

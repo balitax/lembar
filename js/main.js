@@ -120,11 +120,11 @@ const todayL = () => new Date().toLocaleDateString(L.locale, { day: "numeric", m
 <p style="text-align:left">وتفضلوا بقبول فائق الاحترام،<br><br><br><br><b>اسم الموقّع</b><br>المسمى الوظيفي</p>`,
     report: () => `<h1 class="doc-title">عنوان التقرير</h1><p><i>إعداد: الاسم | ${todayL()}</i></p>
 <h1>الملخص</h1><p>اكتب ملخصاً موجزاً لأهم النتائج في 3–5 جمل.</p>
-<h1>الخلفية</h1><p>…</p><h1>النتائج</h1><h2>النتيجة 1</h2><p>…</p><h2>النتيجة 2</h2><p>…</p>
-<h1>التوصيات</h1><ol><li>…</li><li>…</li></ol>`,
+<h1>الخلفية</h1><p>&rlm;…</p><h1>النتائج</h1><h2>النتيجة 1</h2><p>&rlm;…</p><h2>النتيجة 2</h2><p>&rlm;…</p>
+<h1>التوصيات</h1><ol><li>&rlm;…</li><li>&rlm;…</li></ol>`,
     minutes: () => `<h1 class="doc-title">محضر اجتماع</h1>
 <table class="t-header"><tbody><tr><td>التاريخ</td><td>${todayL()}</td></tr><tr><td>الوقت</td><td>09:00–10:00</td></tr><tr><td>المكان</td><td>قاعة الاجتماعات / عن بُعد</td></tr><tr><td>كاتب المحضر</td><td></td></tr></tbody></table>
-<h2>الحضور</h2><ul><li></li></ul><h2>جدول الأعمال</h2><ol><li></li></ol><h2>النقاش</h2><p></p>
+<h2>الحضور</h2><ul><li></li></ul><h2>جدول الأعمال</h2><ol><li></li></ol><h2>النقاش</h2><p>&rlm;</p>
 <h2>المتابعة</h2><table class="t-header"><tbody><tr><td>المهمة</td><td>المسؤول</td><td>الموعد النهائي</td></tr><tr><td></td><td></td><td></td></tr></tbody></table>`
   };
   const TEMPLATES = new Proxy({}, { get: (_, k) => (L.i18n.lang === "en" ? TPL_EN : L.i18n.lang === "ar" ? TPL_AR : TPL_ID)[k] });
@@ -1058,10 +1058,10 @@ const todayL = () => new Date().toLocaleDateString(L.locale, { day: "numeric", m
     ppPages.innerHTML = "";
     ppPages.appendChild(clone);
     const st = L.doc.setup;
-    $("#ppInfo").textContent = `${pageCount} halaman · ${st.size} ${st.orient === "landscape" ? "lanskap" : "potret"}`;
+    $("#ppInfo").textContent = `${L.t("{n} halaman").replace("{n}", pageCount)} · ${st.size} ${L.t(st.orient === "landscape" ? "lanskap" : "potret")}`;
     pp.hidden = false;
     ppBody.scrollTop = 0;
-    ppFit();
+    setPpZoom(Math.min(1, (ppBody.clientWidth - 64) / pageWidthPx()));
     $("#ppPrint").focus();
   }
   function closePreview() { pp.hidden = true; ppPages.innerHTML = ""; if (app.dataset.mode === "doc") editor.focus(); }
@@ -1537,7 +1537,7 @@ const todayL = () => new Date().toLocaleDateString(L.locale, { day: "numeric", m
     $("#recentList").innerHTML = list.length ? list.map((d) => `
       <li data-open="${d.id}" class="${d.id === activeId ? "current" : ""}">
         <svg><use href="#i-size"/></svg>
-        <div class="r-main"><b>${esc(d.name)}</b><small>Diubah ${fmt(d.updated)}</small></div>
+        <div class="r-main"><b${d.id === activeId ? ` data-cur="${esc(L.t("Sedang dibuka"))}"` : ""}>${esc(d.name)}</b><small>Diubah ${fmt(d.updated)}</small></div>
         <button class="tb-btn r-del" data-del="${d.id}" title="Hapus"><svg><use href="#i-trash"/></svg></button>
       </li>`).join("") : `<li class="empty">Belum ada dokumen.</li>`;
   }

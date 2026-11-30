@@ -504,7 +504,7 @@ input[type="color"]:hover { border-color: var(--muted); }
 .backstage { position: fixed; inset: 0; z-index: 50; display: flex; background: var(--surface); }
 .bs-nav { width: 220px; flex: none; background: var(--accent); color: #fff; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; }
 :root[data-theme="dark"] .bs-nav { background: #1A3F8F; }
-.bs-nav button { border: 0; background: transparent; color: inherit; text-align: left; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.bs-nav button { border: 0; background: transparent; color: inherit; text-align: left; padding: 10px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 12px; }
 .bs-nav button:hover { background: rgba(255,255,255,.12); }
 .bs-nav button[aria-selected="true"] { background: rgba(255,255,255,.2); font-weight: 600; }
 .bs-back { margin-bottom: 12px; }
@@ -525,7 +525,7 @@ input[type="color"]:hover { border-color: var(--muted); }
 .recent { list-style: none; margin: 0; padding: 0; max-width: 760px; }
 .recent li { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; cursor: pointer; }
 .recent li:hover { background: var(--hover); }
-.recent li.current b::after { content: "Sedang dibuka"; margin-left: 8px; font-weight: 400; font-size: 11px; color: var(--accent); }
+.recent li.current b::after { content: attr(data-cur); margin-left: 8px; font-weight: 400; font-size: 11px; color: var(--accent); }
 .recent svg { color: var(--accent); }
 .recent .r-main { flex: 1; min-width: 0; }
 .recent b { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -843,3 +843,11 @@ body:has(.app.focus-mode) .klip { display: none; }
 :root[dir="rtl"] .edit-card__tabs { direction: ltr; }
 :root[dir="rtl"] .typing { direction: ltr; }
 :root[dir="rtl"] .bs-nav .bs-back svg { transform: scaleX(-1); }
+
+/* kartu perubahan AI: tab tidak boleh terpotong di panel sempit */
+.edit-card__head { flex-wrap: wrap; gap: 6px 10px; }
+.edit-card__tabs { flex: none; }
+.edit-card__tabs button { white-space: nowrap; }
+
+/* daftar di paragraf RTL: penanda mengikuti arah isi */
+.editor ul, .editor ol { unicode-bidi: plaintext; padding-left: 0; padding-inline-start: 0.63cm; }

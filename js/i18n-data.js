@@ -91,7 +91,7 @@ window.LEMBAR_I18N = {
     "Word 97–2003 (.doc)": ["Word 97–2003 (.doc)", "Word 97–2003 (.doc)"], "Untuk aplikasi lama. Gambar lebih aman di .docx": ["For older apps. Pictures are safer in .docx", "للتطبيقات القديمة. الصور أكثر أماناً في .docx"],
     "PDF (unduh langsung)": ["PDF (direct download)", "PDF (تنزيل مباشر)"], "Satu klik, halaman berupa gambar resolusi tinggi": ["One click; pages are high-resolution images", "نقرة واحدة؛ الصفحات صور عالية الدقة"],
     "PDF via dialog cetak": ["PDF via print dialog", "PDF عبر نافذة الطباعة"], "Pilih \"Simpan sebagai PDF\". Teks tetap bisa dipilih dan dicari": ["Choose \"Save as PDF\". Text stays selectable and searchable", "اختر \"حفظ بصيغة PDF\". يبقى النص قابلاً للتحديد والبحث"],
-    "Halaman web (.html)": ["Web page (.html)", "صفحة ويب (.html)"], "Teks biasa (.txt)": ["Plain text (.txt)", "نص عادي (.txt)"], "Sedang dibuka": ["Currently open", "مفتوح حالياً"],
+    "Halaman web (.html)": ["Web page (.html)", "صفحة ويب (.html)"], "Teks biasa (.txt)": ["Plain text (.txt)", "نص عادي (.txt)"], "Sedang dibuka": ["Currently open", "مفتوح حالياً"], "{n} halaman": ["{n} pages", "{n} صفحة"], "potret": ["portrait", "عمودي"], "lanskap": ["landscape", "أفقي"],
     // ---- PDF ----
     "Pilih": ["Select", "تحديد"], "Pena": ["Pen", "قلم"], "Sorot": ["Highlight", "تمييز"], "Tutup": ["Close", "إغلاق"], "Pilih & pindahkan anotasi (V)": ["Select & move annotations (V)", "تحديد التعليقات ونقلها (V)"], "Tambah teks (T)": ["Add text (T)", "إضافة نص (T)"],
     "Gambar bebas (P)": ["Freehand drawing (P)", "رسم حر (P)"], "Sorot area (H)": ["Highlight an area (H)", "تمييز منطقة (H)"], "Tutup area dengan kotak putih (W)": ["Cover an area with a white box (W)", "تغطية منطقة بمربع أبيض (W)"],
@@ -117,7 +117,7 @@ window.LEMBAR_I18N = {
     "Teks yang ditampilkan": ["Display text", "النص المعروض"], "Halaman (perkiraan)": ["Pages (estimated)", "الصفحات (تقريبي)"], "Kata": ["Words", "الكلمات"], "Karakter (tanpa spasi)": ["Characters (no spaces)", "الأحرف (بدون مسافات)"], "Karakter (dengan spasi)": ["Characters (with spaces)", "الأحرف (مع المسافات)"],
     "Alamat tautan (URL)": ["Link address (URL)", "عنوان الرابط (URL)"], 
     // ---- Asisten & Klip ----
-    "Klip": ["Klip", "كليب"], "asisten Lembar": ["Lembar assistant", "مساعد Lembar"], "Hapus percakapan dokumen ini": ["Delete this document's conversation", "حذف محادثة هذا المستند"], "Tulis pertanyaan, atau ketik / untuk perintah cepat": ["Ask a question, or type / for quick commands", "اكتب سؤالاً، أو اكتب / للأوامر السريعة"],
+    "Klip": ["Klip", "كليب"], "asisten Lembar": ["Lembar assistant", "مساعد Lembar"], "Hapus percakapan dokumen ini": ["Delete this document's conversation", "حذف محادثة هذا المستند"], "Tulis pertanyaan, atau ketik / untuk perintah cepat": ["Ask anything, or type / for commands", "اسأل أي شيء، أو اكتب / للأوامر"],
     "Kirim (Enter)": ["Send (Enter)", "إرسال (Enter)"], "Berhenti": ["Stop", "إيقاف"], "Konteks: seluruh dokumen": ["Context: the whole document", "السياق: المستند كاملاً"], "Hai, aku Klip!": ["Hi, I'm Klip!", "مرحباً، أنا كليب!"],
     "Sepertinya kamu sedang menulis dokumen. Ada yang bisa kubantu? Tanya cara memakai fitur, atau minta aku mengedit tulisanmu. Pilih teks dulu kalau hanya bagian tertentu yang ingin diubah.": ["It looks like you're writing a document. Can I help? Ask how to use a feature, or have me edit your writing. Select some text first if you only want a specific part changed.", "يبدو أنك تكتب مستنداً. هل أستطيع المساعدة؟ اسأل عن كيفية استخدام ميزة، أو اطلب مني تحرير كتابتك. حدد النص أولاً إن أردت تغيير جزء معين فقط."],
     "Fitur aplikasi": ["App features", "ميزات التطبيق"], "Cara ekspor": ["How to export", "طريقة التصدير"], "Perbaiki ejaan": ["Fix spelling", "تصحيح الإملاء"], "Jadikan formal": ["Make formal", "اجعلها رسمية"], "Ringkas": ["Summarize", "لخّص"],
@@ -193,7 +193,6 @@ window.LEMBAR_I18N = {
     [/^Hapus halaman (\d+)\?$/, "Delete page $1?", "حذف الصفحة $1؟"],
     [/^Halaman yang diambil \(1–(\d+)\), contoh: 1-3, 5, 8-10$/, "Pages to extract (1–$1), e.g. 1-3, 5, 8-10", "الصفحات المراد استخراجها (1–$1)، مثال: 1-3, 5, 8-10"],
     [/^Klik di halaman untuk menempatkan stempel "(.*)"$/s, "Click on the page to place the \"$1\" stamp", "انقر على الصفحة لوضع ختم \"$1\""],
-    [/^(\d+) halaman · (.*) (lanskap|potret)$/, "$1 pages · $2 $3", "$1 صفحة · $2 $3"],
     [/^(\d+) model tersedia\. Kamu juga bisa mengetik nama model sendiri\.$/, "$1 models available. You can also type a model name yourself.", "$1 نموذجاً متاحاً. يمكنك أيضاً كتابة اسم النموذج بنفسك."],
     [/^Konteks: teks terpilih \((.*) karakter\)(.*)$/s, "Context: selected text ($1 characters)$2", "السياق: النص المحدد ($1 حرفاً)$2"],
     [/^Konteks: seluruh dokumen(.*)$/s, "Context: the whole document$1", "السياق: المستند كاملاً$1"],
