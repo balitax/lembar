@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lembar</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="app.css">
+<script src="js/theme-init.js"></script>
+</head>
+<body>
+<!-- ================= Icon sprite ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M7.8 16.3L17 4M16.2 16.3L7 4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-painter" viewBox="0 0 24 24"><rect x="4" y="3" width="14" height="6" rx="1.5"/><path d="M18 6h2v5h-8v3M11 14h2v7h-2z"/></symbol>
+    <symbol id="i-bold" viewBox="0 0 24 24"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z" stroke-width="2.2"/></symbol>
+    <symbol id="i-italic" viewBox="0 0 24 24"><path d="M15 5h-5M14 19H9M13 5l-2 14"/></symbol>
+    <symbol id="i-underline" viewBox="0 0 24 24"><path d="M7 4v7a5 5 0 0 0 10 0V4M5 20h14"/></symbol>
+    <symbol id="i-strike" viewBox="0 0 24 24"><path d="M4 12h16M16 7c-.6-1.6-2.2-2.5-4-2.5-2.4 0-4 1.3-4 3 0 1 .4 1.8 1.4 2.5M8 17c.6 1.6 2.2 2.5 4 2.5 2.4 0 4-1.3 4-3 0-.5-.1-1-.4-1.4"/></symbol>
+    <symbol id="i-sub" viewBox="0 0 24 24"><path d="M4 6l8 10M12 6l-8 10M16 15.5c.3-1 3.5-1.3 3.5.4 0 1.3-3.5 2.4-3.5 4.1h3.8"/></symbol>
+    <symbol id="i-sup" viewBox="0 0 24 24"><path d="M4 8l8 10M12 8l-8 10M16 4.5c.3-1 3.5-1.3 3.5.4 0 1.3-3.5 2.4-3.5 4.1h3.8"/></symbol>
+    <symbol id="i-clear" viewBox="0 0 24 24"><path d="M6 5h12M12 5l-3 14M15 14l5 5M20 14l-5 5"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><path d="M3 18L7.5 6 12 18M4.6 14h5.8M15 12.5c.5-1 1.5-1.5 2.7-1.5 1.7 0 2.8 1 2.8 2.7V18M20.5 14.5c-3.5 0-5.5.6-5.5 2 0 1 .8 1.6 2 1.6 2 0 3.5-1.3 3.5-3"/></symbol>
+    <symbol id="i-color" viewBox="0 0 24 24"><path d="M6 16L12 3l6 13M8.3 11h7.4"/></symbol>
+    <symbol id="i-marker" viewBox="0 0 24 24"><path d="M15 4l5 5-8 8H7v-5z"/><path d="M7 17l-2 2"/></symbol>
+    <symbol id="i-ul" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" class="f"/><circle cx="4.5" cy="12" r="1.2" class="f"/><circle cx="4.5" cy="18" r="1.2" class="f"/></symbol>
+    <symbol id="i-ol" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 5l1.5-1v5M3.5 14.5c.3-.8 2.5-1 2.5.3 0 1-2.5 2-2.5 3.2h2.7"/></symbol>
+    <symbol id="i-outdent" viewBox="0 0 24 24"><path d="M4 5h16M11 10h9M11 14h9M4 19h16M7 9.5L4 12l3 2.5"/></symbol>
+    <symbol id="i-indent" viewBox="0 0 24 24"><path d="M4 5h16M11 10h9M11 14h9M4 19h16M4 9.5L7 12l-3 2.5"/></symbol>
+    <symbol id="i-al" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></symbol>
+    <symbol id="i-ac" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></symbol>
+    <symbol id="i-ar" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></symbol>
+    <symbol id="i-aj" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></symbol>
+    <symbol id="i-spacing" viewBox="0 0 24 24"><path d="M11 6h9M11 12h9M11 18h9M5 4v16M3 6l2-2 2 2M3 18l2 2 2-2"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10M15 9.5v10"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M20.5 15.5L15.5 11 6 19.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-pagebreak" viewBox="0 0 24 24"><path d="M6 3v5h12V3M6 21v-5h12v5M3 12h2M8 12h3M13 12h3M19 12h2"/></symbol>
+    <symbol id="i-hr" viewBox="0 0 24 24"><path d="M3 12h18M7 7h10M7 17h10" /></symbol>
+    <symbol id="i-symbol" viewBox="0 0 24 24"><path d="M5 20h4v-2.5A7 7 0 0 1 12 4a7 7 0 0 1 3 13.5V20h4"/></symbol>
+    <symbol id="i-date" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-header" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 7.5h16M4 16.5h16" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-margins" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><rect x="7.5" y="6.5" width="9" height="11" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-orient" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="14" rx="1.5"/><path d="M13 3h6a2 2 0 0 1 2 2v6M18 8l3 3 3-3" /></symbol>
+    <symbol id="i-size" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+    <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+    <symbol id="i-replace" viewBox="0 0 24 24"><path d="M4 7h11l-3-3M20 17H9l3 3"/></symbol>
+    <symbol id="i-count" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></symbol>
+    <symbol id="i-spell" viewBox="0 0 24 24"><path d="M3 15L6.5 5 10 15M4.2 12h4.6M13 5h3.5a2.5 2.5 0 0 1 0 5H13zM13 10h4a2.5 2.5 0 0 1 0 5h-4zM12 19l2.5 2 5.5-5"/></symbol>
+    <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-zoomin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 10.5h5M10.5 8v5"/></symbol>
+    <symbol id="i-zoomout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 10.5h5"/></symbol>
+    <symbol id="i-fitw" viewBox="0 0 24 24"><path d="M3 12h18M6 9l-3 3 3 3M18 9l3 3-3 3M3 4v16M21 4v16"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10.5 8v4M14.5 8v3M18.5 8v4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="f"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-new" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h1.5a1.5 1.5 0 0 1 0 3H9v-3zm0 3v2M14 13v5M14 13h2.5M14 15.5h2"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20c3-1 4-4 7-6s5-1 6-4-1-5-3-4-3 4-1 7 6 4 7 7"/></symbol>
+    <symbol id="i-hilite" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.5" class="f-soft"/><path d="M6 12h12"/></symbol>
+    <symbol id="i-whiteout" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M7 10h6M7 14h10" stroke-dasharray="1.5 2"/></symbol>
+    <symbol id="i-sign" viewBox="0 0 24 24"><path d="M3 17c2-4 4-9 6-9 1.5 0-1 8 1 8 1.5 0 2.5-4 4-4 1 0 .5 3 2 3s2-1.5 3-2M3 21h18"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><rect x="3" y="3" width="10" height="13" rx="1.5"/><rect x="11" y="8" width="10" height="13" rx="1.5"/></symbol>
+    <symbol id="i-extract" viewBox="0 0 24 24"><path d="M6 3h8l4 4v6M14 3v4h4M6 3v18h7M9 11h6M9 15h3M17 16v6M14 19l3 3 3-3"/></symbol>
+    <symbol id="i-toc" viewBox="0 0 24 24"><path d="M3 6h2M8 6h13M3 12h2M8 12h13M3 18h2M8 18h13"/></symbol>
+    <symbol id="i-mergecell" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M12 5v3.5M12 15.5V19M8 12h8M10.5 9.8L8 12l2.5 2.2M13.5 9.8L16 12l-2.5 2.2"/></symbol>
+    <symbol id="i-splitcell" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M12 5v14M7 12h2M15 12h2"/></symbol>
+    <symbol id="i-shade" viewBox="0 0 24 24"><path d="M6 11l6-7 6 7a6 6 0 0 1-12 0z"/><path d="M5 21h14" stroke-width="2.4"/></symbol>
+    <symbol id="i-shape" viewBox="0 0 24 24"><rect x="3.5" y="9.5" width="10" height="10" rx="1.5"/><circle cx="16" cy="8" r="4.5"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8 9h8M8 13h4"/></symbol>
+    <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-1 5.8V13H7a2 2 0 0 0-2 2v2h14v-2a2 2 0 0 0-2-2h-4V8.8A3 3 0 0 0 12 3zM5 20h14"/></symbol>
+    <symbol id="i-wm" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+    <symbol id="i-thumbs" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6" height="7.5" rx="1"/><rect x="3.5" y="13" width="6" height="7.5" rx="1"/><path d="M13.5 6h7M13.5 9h5M13.5 15.5h7M13.5 18.5h5"/></symbol>
+    <symbol id="i-splitpage" viewBox="0 0 24 24"><rect x="3.5" y="3" width="8" height="18" rx="1"/><rect x="14" y="3" width="6.5" height="8" rx="1"/><path d="M17.2 14.5v6M14.5 18l2.7 2.7L20 18"/></symbol>
+    <linearGradient id="kg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d96a1"/><stop offset=".45" stop-color="#e9edf2"/><stop offset="1" stop-color="#7f8893"/></linearGradient>
+    <symbol id="klip-mini" viewBox="0 0 100 140"><g transform="translate(50 64) rotate(-45) scale(3.0) translate(-12 -12)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="#6b737d" stroke-width="2.1"/><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="url(#kg)" stroke-width="1.5"/></g><g><ellipse cx="41" cy="43" rx="6" ry="7.5" fill="#fff" stroke="#333" stroke-width="1.2"/><ellipse cx="57" cy="43" rx="6" ry="7.5" fill="#fff" stroke="#333" stroke-width="1.2"/><circle cx="42" cy="44.5" r="2.6" fill="#111"/><circle cx="58" cy="44.5" r="2.6" fill="#111"/><path d="M35 32q6-4 12 0M52 32q6-4 12 0" stroke="#333" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-pagenum" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M10.5 16.5l1.7-1.2v5M9 8h6M9 11h6"/></symbol>
+    <symbol id="i-preview" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><circle cx="12" cy="17" r="3.2"/><path d="M14.4 19.4L17 22"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+    <symbol id="i-plusrow" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3.5 14.5h17M12 2v5M9.5 4.5h5"/></symbol>
+    <symbol id="i-plusrowb" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="11" rx="1.5"/><path d="M3.5 9.5h17M12 17v5M9.5 19.5h5"/></symbol>
+    <symbol id="i-pluscol" viewBox="0 0 24 24"><rect x="9" y="3.5" width="11" height="17" rx="1.5"/><path d="M14.5 3.5v17M2 12h5M4.5 9.5v5"/></symbol>
+    <symbol id="i-pluscolr" viewBox="0 0 24 24"><rect x="4" y="3.5" width="11" height="17" rx="1.5"/><path d="M9.5 3.5v17M17 12h5M19.5 9.5v5"/></symbol>
+    <symbol id="i-delrow" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="8" rx="1.5"/><path d="M9 10l6 4M15 10l-6 4"/></symbol>
+    <symbol id="i-delcol" viewBox="0 0 24 24"><rect x="8" y="3.5" width="8" height="17" rx="1.5"/><path d="M10 9l4 6M14 9l-4 6"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app" data-mode="doc">
+  <!-- ================= Title bar ================= -->
+  <header class="titlebar">
+    <div class="titlebar__brand">
+      <img src="icons/icon32.png" alt="" width="22" height="22">
+      <input class="doc-name" id="docName" value="Dokumen tanpa judul" aria-label="Nama dokumen" spellcheck="false">
+      <span class="save-state" id="saveState" data-state="saved">Tersimpan</span>
+    </div>
+    <div class="titlebar__actions">
+      <button class="tb-btn" data-cmd="undo" title="Urungkan (Ctrl+Z)"><svg><use href="#i-undo"/></svg></button>
+      <button class="tb-btn" data-cmd="redo" title="Ulangi (Ctrl+Y)"><svg><use href="#i-redo"/></svg></button>
+      <span class="tb-sep"></span>
+      <button class="tb-btn" id="themeBtn" title="Tema"><svg class="t-sun"><use href="#i-sun"/></svg><svg class="t-moon"><use href="#i-moon"/></svg><svg class="t-auto"><use href="#i-auto"/></svg></button>
+      <button class="ai-toggle" id="aiToggle" aria-pressed="false"><svg><use href="#i-spark"/></svg><span>Asisten</span></button>
+    </div>
+  </header>
+
+  <!-- ================= Ribbon tabs ================= -->
+  <nav class="tabs" role="tablist" id="tabs">
+    <button class="tab tab--file" data-tab="file" role="tab">File</button>
+    <button class="tab" data-tab="home" role="tab" aria-selected="true">Beranda</button>
+    <button class="tab doc-only" data-tab="insert" role="tab">Sisipkan</button>
+    <button class="tab doc-only" data-tab="layout" role="tab">Tata Letak</button>
+    <button class="tab doc-only" data-tab="review" role="tab">Tinjau</button>
+    <button class="tab" data-tab="view" role="tab">Tampilan</button>
+    <button class="tab tab--context" data-tab="table" role="tab" id="tableTab" hidden>Tabel</button>
+  </nav>
+
+  <!-- ================= Ribbon panels ================= -->
+  <section class="ribbon" id="ribbon">
+    <!-- HOME (doc) -->
+    <div class="panel doc-only" data-panel="home">
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cmd="paste" title="Tempel (Ctrl+V)"><svg><use href="#i-paste"/></svg><span>Tempel</span></button>
+          <div class="stack">
+            <button data-cmd="cut" title="Potong (Ctrl+X)"><svg><use href="#i-cut"/></svg></button>
+            <button data-cmd="copy" title="Salin (Ctrl+C)"><svg><use href="#i-copy"/></svg></button>
+            <button data-cmd="painter" id="painterBtn" title="Format Painter: salin format lalu pilih teks tujuan"><svg><use href="#i-painter"/></svg></button>
+          </div>
+        </div>
+        <div class="group__label">Papan klip</div>
+      </div>
+
+      <div class="group">
+        <div class="group__body col">
+          <div class="row">
+            <select id="fontName" class="sel sel--font" title="Font">
+              <option>Calibri</option><option>Arial</option><option>Cambria</option><option>Georgia</option>
+              <option>Garamond</option><option>Times New Roman</option><option>Segoe UI</option><option>Tahoma</option>
+              <option>Verdana</option><option>Trebuchet MS</option><option>Courier New</option><option>Consolas</option>
+            </select>
+            <select id="fontSize" class="sel sel--size" title="Ukuran font">
+              <option>8</option><option>9</option><option>10</option><option>10.5</option><option selected>11</option><option>12</option>
+              <option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option>
+              <option>36</option><option>48</option><option>72</option>
+            </select>
+            <button data-cmd="growFont" title="Perbesar font (Ctrl+])" class="txt">A<sup>+</sup></button>
+            <button data-cmd="shrinkFont" title="Perkecil font (Ctrl+[)" class="txt">A<sup>−</sup></button>
+            <div class="dd">
+              <button data-dd="caseMenu" title="Ubah huruf besar/kecil"><svg><use href="#i-case"/></svg><svg class="caret"><use href="#i-down"/></svg></button>
+              <div class="dd-menu" id="caseMenu">
+                <button data-case="sentence">Huruf awal kalimat kapital.</button>
+                <button data-case="lower">huruf kecil</button>
+                <button data-case="upper">HURUF BESAR</button>
+                <button data-case="title">Huruf Awal Setiap Kata</button>
+              </div>
+            </div>
+            <button data-cmd="clear" title="Hapus semua format"><svg><use href="#i-clear"/></svg></button>
+          </div>
+          <div class="row">
+            <button data-cmd="bold" data-state="bold" title="Tebal (Ctrl+B)"><svg><use href="#i-bold"/></svg></button>
+            <button data-cmd="italic" data-state="italic" title="Miring (Ctrl+I)"><svg><use href="#i-italic"/></svg></button>
+            <button data-cmd="underline" data-state="underline" title="Garis bawah (Ctrl+U)"><svg><use href="#i-underline"/></svg></button>
+            <button data-cmd="strikeThrough" data-state="strikeThrough" title="Coret"><svg><use href="#i-strike"/></svg></button>
+            <button data-cmd="subscript" data-state="subscript" title="Subskrip (Ctrl+=)"><svg><use href="#i-sub"/></svg></button>
+            <button data-cmd="superscript" data-state="superscript" title="Superskrip (Ctrl+Shift+=)"><svg><use href="#i-sup"/></svg></button>
+            <div class="split-btn">
+              <button data-cmd="hilite" title="Warna sorotan teks"><svg><use href="#i-marker"/></svg><i class="swatch" id="hiliteSwatch" style="--c:#FFF176"></i></button>
+              <button data-dd="hiliteMenu" class="caret-btn" title="Pilih warna sorotan"><svg class="caret"><use href="#i-down"/></svg></button>
+              <div class="dd-menu palette" id="hiliteMenu" data-palette="hilite"></div>
+            </div>
+            <div class="split-btn">
+              <button data-cmd="color" title="Warna font"><svg><use href="#i-color"/></svg><i class="swatch" id="colorSwatch" style="--c:#D32F2F"></i></button>
+              <button data-dd="colorMenu" class="caret-btn" title="Pilih warna font"><svg class="caret"><use href="#i-down"/></svg></button>
+              <div class="dd-menu palette" id="colorMenu" data-palette="color"></div>
+            </div>
+          </div>
+        </div>
+        <div class="group__label">Font</div>
+      </div>
+
+      <div class="group">
+        <div class="group__body col">
+          <div class="row">
+            <button data-cmd="insertUnorderedList" data-state="insertUnorderedList" title="Poin"><svg><use href="#i-ul"/></svg></button>
+            <button data-cmd="insertOrderedList" data-state="insertOrderedList" title="Penomoran"><svg><use href="#i-ol"/></svg></button>
+            <button data-cmd="outdent" title="Kurangi indentasi"><svg><use href="#i-outdent"/></svg></button>
+            <button data-cmd="indent" title="Tambah indentasi"><svg><use href="#i-indent"/></svg></button>
+          </div>
+          <div class="row">
+            <button data-cmd="justifyLeft" data-state="justifyLeft" title="Rata kiri (Ctrl+L)"><svg><use href="#i-al"/></svg></button>
+            <button data-cmd="justifyCenter" data-state="justifyCenter" title="Tengah (Ctrl+E)"><svg><use href="#i-ac"/></svg></button>
+            <button data-cmd="justifyRight" data-state="justifyRight" title="Rata kanan (Ctrl+R)"><svg><use href="#i-ar"/></svg></button>
+            <button data-cmd="justifyFull" data-state="justifyFull" title="Rata kiri-kanan (Ctrl+J)"><svg><use href="#i-aj"/></svg></button>
+            <div class="dd">
+              <button data-dd="spacingMenu" title="Spasi baris"><svg><use href="#i-spacing"/></svg><svg class="caret"><use href="#i-down"/></svg></button>
+              <div class="dd-menu" id="spacingMenu">
+                <button data-spacing="1">1,0</button><button data-spacing="1.15">1,15</button>
+                <button data-spacing="1.5">1,5</button><button data-spacing="2">2,0</button>
+                <button data-spacing="2.5">2,5</button><button data-spacing="3">3,0</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="group__label">Paragraf</div>
+      </div>
+
+      <div class="group group--styles">
+        <div class="group__body">
+          <div class="styles" id="styles">
+            <button data-style="p" class="st st-normal">Normal</button>
+            <button data-style="title" class="st st-title">Judul</button>
+            <button data-style="h1" class="st st-h1">Heading 1</button>
+            <button data-style="h2" class="st st-h2">Heading 2</button>
+            <button data-style="h3" class="st st-h3">Heading 3</button>
+            <button data-style="blockquote" class="st st-quote">Kutipan</button>
+            <button data-style="pre" class="st st-code">Kode</button>
+          </div>
+        </div>
+        <div class="group__label">Gaya</div>
+      </div>
+
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cmd="find" title="Cari (Ctrl+F)"><svg><use href="#i-find"/></svg><span>Cari</span></button>
+          <button class="big" data-cmd="replace" title="Ganti (Ctrl+H)"><svg><use href="#i-replace"/></svg><span>Ganti</span></button>
+        </div>
+        <div class="group__label">Pengeditan</div>
+      </div>
+    </div>
+
+    <!-- HOME (pdf) -->
+    <div class="panel pdf-only" data-panel="home">
+      <div class="group">
+        <div class="group__body">
+          <button class="big tool" data-tool="select" title="Pilih & pindahkan anotasi (V)"><svg><use href="#i-cursor"/></svg><span>Pilih</span></button>
+          <button class="big tool" data-tool="text" title="Tambah teks (T)"><svg><use href="#i-text"/></svg><span>Teks</span></button>
+          <button class="big tool" data-tool="draw" title="Gambar bebas (P)"><svg><use href="#i-pen"/></svg><span>Pena</span></button>
+          <button class="big tool" data-tool="highlight" title="Sorot area (H)"><svg><use href="#i-hilite"/></svg><span>Sorot</span></button>
+          <button class="big tool" data-tool="whiteout" title="Tutup area dengan kotak putih (W)"><svg><use href="#i-whiteout"/></svg><span>Tutup</span></button>
+        </div>
+        <div class="group__label">Alat anotasi</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <div class="dd">
+            <button class="big" data-dd="shapeMenu" title="Kotak, elips, garis, panah"><svg><use href="#i-shape"/></svg><span>Bentuk</span></button>
+            <div class="dd-menu list" id="shapeMenu">
+              <button data-tool="rect"><b>Kotak</b><small>Seret untuk menggambar (R)</small></button>
+              <button data-tool="ellipse"><b>Elips</b><small>Seret untuk menggambar (O)</small></button>
+              <button data-tool="line"><b>Garis</b><small>Seret dari titik awal ke akhir (L)</small></button>
+              <button data-tool="arrow"><b>Panah</b><small>Seret ke arah yang ditunjuk (A)</small></button>
+            </div>
+          </div>
+          <button class="big tool" data-tool="note" title="Catatan tempel berlatar kuning (N)"><svg><use href="#i-note"/></svg><span>Catatan</span></button>
+          <div class="dd">
+            <button class="big" data-dd="stampMenu" title="Stempel teks"><svg><use href="#i-stamp"/></svg><span>Stempel</span></button>
+            <div class="dd-menu list" id="stampMenu">
+              <button data-stamp="DISETUJUI"><b>DISETUJUI</b></button>
+              <button data-stamp="DITOLAK"><b>DITOLAK</b></button>
+              <button data-stamp="LUNAS"><b>LUNAS</b></button>
+              <button data-stamp="RAHASIA"><b>RAHASIA</b></button>
+              <button data-stamp="DRAFT"><b>DRAFT</b></button>
+              <button data-stamp="SALINAN"><b>SALINAN</b></button>
+            </div>
+          </div>
+        </div>
+        <div class="group__label">Bentuk &amp; stempel</div>
+      </div>
+      <div class="group">
+        <div class="group__body col">
+          <div class="row">
+            <label class="mini-label">Warna</label>
+            <input type="color" id="pdfColor" value="#D32F2F" title="Warna teks/pena">
+            <label class="mini-label">Ukuran</label>
+            <select id="pdfSize" class="sel sel--size" title="Ukuran teks / tebal pena">
+              <option>8</option><option>10</option><option selected>12</option><option>14</option><option>18</option><option>24</option><option>32</option>
+            </select>
+          </div>
+          <div class="row">
+            <button data-pdf="undo" title="Urungkan anotasi terakhir"><svg><use href="#i-undo"/></svg></button>
+            <button data-pdf="deleteSel" title="Hapus anotasi terpilih (Delete)"><svg><use href="#i-trash"/></svg></button>
+          </div>
+        </div>
+        <div class="group__label">Gaya anotasi</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-pdf="image" title="Sisipkan gambar"><svg><use href="#i-image"/></svg><span>Gambar</span></button>
+          <button class="big" data-pdf="sign" title="Buat tanda tangan"><svg><use href="#i-sign"/></svg><span>Tanda tangan</span></button>
+        </div>
+        <div class="group__label">Sisipkan</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-pdf="rotate" title="Putar halaman aktif 90°"><svg><use href="#i-rotate"/></svg><span>Putar</span></button>
+          <button class="big" data-pdf="deletePage" title="Hapus halaman aktif"><svg><use href="#i-trash"/></svg><span>Hapus hlm.</span></button>
+          <button class="big" data-pdf="merge" title="Gabungkan dengan PDF lain"><svg><use href="#i-merge"/></svg><span>Gabung</span></button>
+          <button class="big" data-pdf="extractPages" title="Simpan sebagian halaman sebagai PDF baru"><svg><use href="#i-splitpage"/></svg><span>Ekstrak<br>halaman</span></button>
+          <button class="big on" data-pdf="thumbs" title="Tampilkan/sembunyikan panel miniatur"><svg><use href="#i-thumbs"/></svg><span>Miniatur</span></button>
+        </div>
+        <div class="group__label">Halaman</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-pdf="watermark" title="Pasang teks watermark di semua halaman"><svg><use href="#i-wm"/></svg><span>Watermark</span></button>
+          <button class="big" data-pdf="save" title="Unduh PDF hasil edit"><svg><use href="#i-save"/></svg><span>Simpan PDF</span></button>
+          <button class="big" data-pdf="extract" title="Ambil teks PDF ke dokumen yang bisa diedit"><svg><use href="#i-extract"/></svg><span>Ke dokumen</span></button>
+          <button class="big" data-pdf="close" title="Tutup PDF, kembali ke dokumen"><svg><use href="#i-close"/></svg><span>Tutup PDF</span></button>
+        </div>
+        <div class="group__label">PDF</div>
+      </div>
+    </div>
+
+    <!-- INSERT -->
+    <div class="panel" data-panel="insert">
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cmd="pageBreak" title="Hentian halaman (Ctrl+Enter)"><svg><use href="#i-pagebreak"/></svg><span>Hentian<br>halaman</span></button>
+        </div>
+        <div class="group__label">Halaman</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <div class="dd">
+            <button class="big" data-dd="tableMenu" title="Sisipkan tabel"><svg><use href="#i-table"/></svg><span>Tabel</span></button>
+            <div class="dd-menu table-picker" id="tableMenu">
+              <div class="tp-grid" id="tpGrid"></div>
+              <div class="tp-label" id="tpLabel">Sisipkan tabel</div>
+            </div>
+          </div>
+        </div>
+        <div class="group__label">Tabel</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cmd="image" title="Sisipkan gambar dari perangkat"><svg><use href="#i-image"/></svg><span>Gambar</span></button>
+          <button class="big" data-cmd="hr" title="Garis horizontal"><svg><use href="#i-hr"/></svg><span>Garis</span></button>
+        </div>
+        <div class="group__label">Ilustrasi</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cmd="link" title="Tautan (Ctrl+K)"><svg><use href="#i-link"/></svg><span>Tautan</span></button>
+        </div>
+        <div class="group__label">Tautan</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cmd="toc" title="Sisipkan daftar isi dari Heading 1–3 (jika sudah ada, diperbarui)"><svg><use href="#i-toc"/></svg><span>Daftar<br>isi</span></button>
+          <button class="big" data-cmd="tocUpdate" title="Perbarui daftar isi"><svg><use href="#i-rotate"/></svg><span>Perbarui<br>daftar isi</span></button>
+        </div>
+        <div class="group__label">Referensi</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cmd="headerFooter" title="Tampilkan header & footer"><svg><use href="#i-header"/></svg><span>Header &amp;<br>Footer</span></button>
+          <div class="dd">
+            <button class="big" data-dd="pnMenu" title="Sisipkan nomor halaman"><svg><use href="#i-pagenum"/></svg><span>Nomor<br>halaman</span></button>
+            <div class="dd-menu list" id="pnMenu">
+              <div class="dd-sep">Bawah halaman (footer)</div>
+              <button data-pn="footer:left"><b>Kiri</b></button>
+              <button data-pn="footer:center"><b>Tengah</b></button>
+              <button data-pn="footer:right"><b>Kanan</b></button>
+              <div class="dd-sep">Atas halaman (header)</div>
+              <button data-pn="header:left"><b>Kiri</b></button>
+              <button data-pn="header:center"><b>Tengah</b></button>
+              <button data-pn="header:right"><b>Kanan</b></button>
+              <div class="dd-sep">Format</div>
+              <button data-pnfmt="n"><b>1</b></button>
+              <button data-pnfmt="halaman"><b>Halaman 1</b></button>
+              <button data-pnfmt="slash"><b>1 / 5</b><small>nomor / jumlah halaman</small></button>
+              <button data-pnfmt="dari"><b>Halaman 1 dari 5</b></button>
+              <div class="dd-sep"></div>
+              <button data-pn="remove"><b>Hapus nomor halaman</b></button>
+            </div>
+          </div>
+        </div>
+        <div class="group__label">Header &amp; Footer</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cmd="date" title="Tanggal hari ini"><svg><use href="#i-date"/></svg><span>Tanggal</span></button>
+          <div class="dd">
+            <button class="big" data-dd="symbolMenu" title="Simbol"><svg><use href="#i-symbol"/></svg><span>Simbol</span></button>
+            <div class="dd-menu symbols" id="symbolMenu"></div>
+          </div>
+        </div>
+        <div class="group__label">Teks</div>
+      </div>
+    </div>
+
+    <!-- LAYOUT -->
+    <div class="panel" data-panel="layout">
+      <div class="group">
+        <div class="group__body">
+          <div class="dd">
+            <button class="big" data-dd="marginMenu"><svg><use href="#i-margins"/></svg><span>Margin</span></button>
+            <div class="dd-menu list" id="marginMenu">
+              <button data-margin="normal"><b>Normal</b><small>Atas/bawah/kiri/kanan 2,54 cm</small></button>
+              <button data-margin="narrow"><b>Sempit</b><small>Semua sisi 1,27 cm</small></button>
+              <button data-margin="moderate"><b>Sedang</b><small>Atas/bawah 2,54, kiri/kanan 1,91 cm</small></button>
+              <button data-margin="wide"><b>Lebar</b><small>Atas/bawah 2,54, kiri/kanan 5,08 cm</small></button>
+              <button data-margin="skripsi"><b>Skripsi</b><small>Kiri/atas 4 cm, kanan/bawah 3 cm</small></button>
+            </div>
+          </div>
+          <div class="dd">
+            <button class="big" data-dd="orientMenu"><svg><use href="#i-orient"/></svg><span>Orientasi</span></button>
+            <div class="dd-menu list" id="orientMenu">
+              <button data-orient="portrait"><b>Potret</b></button>
+              <button data-orient="landscape"><b>Lanskap</b></button>
+            </div>
+          </div>
+          <div class="dd">
+            <button class="big" data-dd="sizeMenu"><svg><use href="#i-size"/></svg><span>Ukuran</span></button>
+            <div class="dd-menu list" id="sizeMenu">
+              <button data-size="A4"><b>A4</b><small>21 × 29,7 cm</small></button>
+              <button data-size="F4"><b>F4 / Folio</b><small>21,5 × 33 cm</small></button>
+              <button data-size="Letter"><b>Letter</b><small>21,59 × 27,94 cm</small></button>
+              <button data-size="Legal"><b>Legal</b><small>21,59 × 35,56 cm</small></button>
+              <button data-size="A5"><b>A5</b><small>14,8 × 21 cm</small></button>
+            </div>
+          </div>
+          <button class="big" data-cmd="pageSetup" title="Atur margin, ukuran, dan orientasi dengan angka"><svg><use href="#i-gear"/></svg><span>Atur<br>halaman</span></button>
+        </div>
+        <div class="group__label">Pengaturan halaman</div>
+      </div>
+      <div class="group">
+        <div class="group__body col">
+          <div class="row">
+            <button data-cmd="outdent" title="Kurangi indentasi"><svg><use href="#i-outdent"/></svg></button>
+            <button data-cmd="indent" title="Tambah indentasi"><svg><use href="#i-indent"/></svg></button>
+          </div>
+          <div class="row">
+            <div class="dd">
+              <button data-dd="spacingMenu2" title="Spasi baris"><svg><use href="#i-spacing"/></svg><span class="lbl">Spasi</span><svg class="caret"><use href="#i-down"/></svg></button>
+              <div class="dd-menu" id="spacingMenu2">
+                <button data-spacing="1">1,0</button><button data-spacing="1.15">1,15</button>
+                <button data-spacing="1.5">1,5</button><button data-spacing="2">2,0</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="group__label">Paragraf</div>
+      </div>
+    </div>
+
+    <!-- REVIEW -->
+    <div class="panel" data-panel="review">
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cmd="spell" id="spellBtn" title="Cek ejaan browser"><svg><use href="#i-spell"/></svg><span>Ejaan</span></button>
+          <button class="big" data-cmd="wordCount" title="Hitung kata"><svg><use href="#i-count"/></svg><span>Jumlah<br>kata</span></button>
+        </div>
+        <div class="group__label">Pemeriksaan</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cmd="speak" id="speakBtn" title="Bacakan teks terpilih atau dokumen"><svg><use href="#i-speak"/></svg><span>Bacakan</span></button>
+        </div>
+        <div class="group__label">Suara</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-ai="proofread" title="Perbaiki ejaan & tata bahasa dengan AI"><svg><use href="#i-spark"/></svg><span>Koreksi AI</span></button>
+          <button class="big" data-ai="summarize" title="Ringkas dengan AI"><svg><use href="#i-spark"/></svg><span>Ringkas AI</span></button>
+        </div>
+        <div class="group__label">Asisten</div>
+      </div>
+    </div>
+
+    <!-- VIEW -->
+    <div class="panel" data-panel="view">
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-zoom="out"><svg><use href="#i-zoomout"/></svg><span>Perkecil</span></button>
+          <button class="big" data-zoom="100"><span class="big-num">100%</span><span>Normal</span></button>
+          <button class="big" data-zoom="in"><svg><use href="#i-zoomin"/></svg><span>Perbesar</span></button>
+          <button class="big" data-zoom="fit"><svg><use href="#i-fitw"/></svg><span>Lebar<br>halaman</span></button>
+        </div>
+        <div class="group__label">Zoom</div>
+      </div>
+      <div class="group doc-only">
+        <div class="group__body col">
+          <label class="check"><input type="checkbox" id="optRuler" checked> Penggaris</label>
+          <label class="check"><input type="checkbox" id="optBounds" checked> Batas halaman</label>
+          <label class="check"><input type="checkbox" id="optDarkPaper"> Kertas gelap</label>
+        </div>
+        <div class="group__label">Tampilkan</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cmd="printPreview" title="Pratinjau cetak (Ctrl+P)"><svg><use href="#i-preview"/></svg><span>Pratinjau<br>cetak</span></button>
+          <button class="big" data-cmd="focus" title="Mode fokus (Esc untuk keluar)"><svg><use href="#i-focus"/></svg><span>Mode<br>fokus</span></button>
+        </div>
+        <div class="group__label">Imersif</div>
+      </div>
+    </div>
+
+    <!-- TABLE (contextual) -->
+    <div class="panel" data-panel="table">
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-table="rowAbove"><svg><use href="#i-plusrow"/></svg><span>Baris di<br>atas</span></button>
+          <button class="big" data-table="rowBelow"><svg><use href="#i-plusrowb"/></svg><span>Baris di<br>bawah</span></button>
+          <button class="big" data-table="colLeft"><svg><use href="#i-pluscol"/></svg><span>Kolom<br>kiri</span></button>
+          <button class="big" data-table="colRight"><svg><use href="#i-pluscolr"/></svg><span>Kolom<br>kanan</span></button>
+        </div>
+        <div class="group__label">Baris &amp; kolom</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-table="delRow"><svg><use href="#i-delrow"/></svg><span>Hapus<br>baris</span></button>
+          <button class="big" data-table="delCol"><svg><use href="#i-delcol"/></svg><span>Hapus<br>kolom</span></button>
+          <button class="big" data-table="delTable"><svg><use href="#i-trash"/></svg><span>Hapus<br>tabel</span></button>
+        </div>
+        <div class="group__label">Hapus</div>
+      </div>
+      <div class="group">
+        <div class="group__body">
+          <button class="big" data-cellop="merge" title="Gabungkan sel ini dengan sel di kanannya"><svg><use href="#i-mergecell"/></svg><span>Gabung<br>ke kanan</span></button>
+          <button class="big" data-cellop="split" title="Pisahkan sel yang digabung"><svg><use href="#i-splitcell"/></svg><span>Pisah<br>sel</span></button>
+          <div class="dd">
+            <button class="big" data-dd="cellShadeMenu" title="Warna latar sel"><svg><use href="#i-shade"/></svg><span>Warna<br>sel</span></button>
+            <div class="dd-menu palette" id="cellShadeMenu"></div>
+          </div>
+        </div>
+        <div class="group__label">Sel</div>
+      </div>
+      <div class="group">
+        <div class="group__body col">
+          <label class="check"><input type="checkbox" id="tblNoBorder"> Tanpa garis</label>
+          <label class="check"><input type="checkbox" id="tblHeader"> Baris header</label>
+          <label class="check"><input type="checkbox" id="tblStripe"> Baris berselang</label>
+        </div>
+        <div class="group__label">Gaya tabel</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Main ================= -->
+  <div class="main">
+   <aside class="thumbs pdf-only" id="pdfThumbs" aria-label="Miniatur halaman PDF"></aside>
+   <div class="canvas-col">
+    <!-- Ruler (penggaris) -->
+    <div class="ruler doc-only" id="ruler" aria-label="Penggaris"><div class="ruler__page" id="rulerPage"></div></div>
+    <div class="canvas" id="canvas">
+      <!-- Document mode -->
+      <div class="doc-wrap doc-only" id="docWrap">
+        <div class="page" id="page">
+          <div class="hf hf--header" id="hfHeader" contenteditable="true" data-placeholder="Header (ketik {hal} untuk nomor halaman)" hidden></div>
+          <div class="editor" id="editor" contenteditable="true" spellcheck="false"></div>
+          <div class="hf hf--footer" id="hfFooter" contenteditable="true" data-placeholder="Footer (ketik {hal} untuk nomor halaman)" hidden></div>
+          <div class="bounds" id="bounds" aria-hidden="true"></div>
+        </div>
+      </div>
+      <!-- PDF mode -->
+      <div class="pdf-wrap pdf-only" id="pdfWrap"></div>
+    </div>
+    <div class="rguide" id="rulerGuide" hidden></div>
+   </div>
+
+    <!-- AI panel -->
+    <aside class="ai" id="aiPanel" aria-label="Asisten AI" hidden>
+      <div class="ai__head">
+        <div class="ai__title"><svg class="klip-av" viewBox="0 0 100 140"><use href="#klip-mini"/></svg> Klip <small>asisten Lembar</small></div>
+        <div>
+          <button class="tb-btn" id="aiClear" title="Hapus percakapan dokumen ini"><svg><use href="#i-trash"/></svg></button>
+          <button class="tb-btn" id="aiSettingsBtn" title="Pengaturan AI"><svg><use href="#i-gear"/></svg></button>
+          <button class="tb-btn" id="aiClose" title="Tutup"><svg><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+      <div class="ai__body" id="aiBody">
+        <div class="ai-intro" id="aiIntro">
+          <div class="ai-hello"><svg class="klip-av klip-av--lg" viewBox="0 0 100 140"><use href="#klip-mini"/></svg>
+            <div class="klip-bubble klip-bubble--static"><b>Hai, aku Klip!</b><br>Sepertinya kamu sedang menulis dokumen. Ada yang bisa kubantu? Tanya cara memakai fitur, atau minta aku mengedit tulisanmu. Pilih teks dulu kalau hanya bagian tertentu yang ingin diubah.</div></div>
+          <div class="chips" id="aiChips">
+            <button data-prompt="Jelaskan fitur-fitur utama aplikasi ini dan di mana letaknya.">Fitur aplikasi</button>
+            <button data-prompt="Bagaimana cara ekspor dokumen ke DOCX dan PDF?">Cara ekspor</button>
+            <button data-prompt="Bagaimana cara mengedit dan menandatangani PDF di sini?">Edit PDF</button>
+            <button data-ai="proofread">Perbaiki ejaan</button>
+            <button data-ai="formal">Jadikan formal</button>
+            <button data-ai="summarize">Ringkas</button>
+            <button data-ai="translate">Terjemahkan ke Inggris</button>
+            <button data-ai="continue">Lanjutkan tulisan</button>
+            <button data-ai="shorten">Persingkat</button>
+            <button data-ai="expand">Perpanjang</button>
+            <button data-ai="casual">Gaya santai</button>
+            <button data-ai="outline">Buat outline</button>
+            <button data-ai="table">Jadikan tabel</button>
+          </div>
+        </div>
+        <div class="ai__msgs" id="aiMsgs"></div>
+      </div>
+      <div class="ai__context" id="aiContext">Konteks: seluruh dokumen</div>
+      <form class="ai__input" id="aiForm">
+        <div class="ai-slash" id="aiSlash" hidden></div>
+        <textarea id="aiInput" rows="1" placeholder="Tulis pertanyaan, atau ketik / untuk perintah cepat"></textarea>
+        <button class="ai-send" title="Kirim (Enter)"><svg><use href="#i-send"/></svg></button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- ================= Status bar ================= -->
+  <footer class="statusbar">
+    <span id="stPage">Halaman 1 dari 1</span>
+    <span id="stWords" class="doc-only">0 kata</span>
+    <span id="stLang" class="doc-only">Bahasa Indonesia</span>
+    <span class="statusbar__spacer"></span>
+    <button class="zoom-btn" data-zoom="out" title="Perkecil">−</button>
+    <input type="range" id="zoomRange" min="50" max="200" step="10" value="100" aria-label="Zoom">
+    <button class="zoom-btn" data-zoom="in" title="Perbesar">+</button>
+    <span id="stZoom" class="zoom-val">100%</span>
+  </footer>
+</div>
+
+<!-- ================= Backstage (File) ================= -->
+<div class="backstage" id="backstage" hidden>
+  <nav class="bs-nav">
+    <button class="bs-back" id="bsBack"><svg><use href="#i-undo"/></svg> Kembali</button>
+    <button class="bs-item" data-bs="home" aria-selected="true">Beranda</button>
+    <button class="bs-item" data-bs="new">Baru</button>
+    <button class="bs-item" data-bs="open">Buka</button>
+    <button class="bs-item" data-bs="export">Simpan sebagai</button>
+    <button class="bs-item" data-bs-action="print">Cetak</button>
+  </nav>
+  <div class="bs-main">
+    <section class="bs-sec" data-bs-sec="home">
+      <h1>Selamat datang</h1>
+      <div class="bs-cards">
+        <button class="bs-card" data-bs-action="new"><svg><use href="#i-new"/></svg><b>Dokumen kosong</b><small>Mulai dari halaman A4 baru</small></button>
+        <button class="bs-card" data-bs-action="open"><svg><use href="#i-open"/></svg><b>Buka file</b><small>DOCX, DOC, HTML, TXT, PDF</small></button>
+        <button class="bs-card" data-bs-action="openPdf"><svg><use href="#i-pdf"/></svg><b>Edit PDF</b><small>Teks, coretan, sorot, tanda tangan</small></button>
+      </div>
+      <h2>Terbaru</h2>
+      <ul class="recent" id="recentList"></ul>
+    </section>
+    <section class="bs-sec" data-bs-sec="new" hidden>
+      <h1>Baru</h1>
+      <div class="bs-cards">
+        <button class="bs-card" data-template="blank"><svg><use href="#i-new"/></svg><b>Dokumen kosong</b></button>
+        <button class="bs-card" data-template="letter"><svg><use href="#i-size"/></svg><b>Surat resmi</b><small>Kop, perihal, isi, penutup</small></button>
+        <button class="bs-card" data-template="report"><svg><use href="#i-count"/></svg><b>Laporan</b><small>Judul, ringkasan, bagian</small></button>
+        <button class="bs-card" data-template="minutes"><svg><use href="#i-table"/></svg><b>Notulen rapat</b><small>Peserta, agenda, tindak lanjut</small></button>
+      </div>
+    </section>
+    <section class="bs-sec" data-bs-sec="open" hidden>
+      <h1>Buka</h1>
+      <div class="bs-cards">
+        <button class="bs-card" data-bs-action="open"><svg><use href="#i-open"/></svg><b>Telusuri perangkat</b><small>DOCX, DOC (HTML), HTML, TXT, MD</small></button>
+        <button class="bs-card" data-bs-action="openPdf"><svg><use href="#i-pdf"/></svg><b>Buka PDF untuk diedit</b></button>
+      </div>
+      <p class="bs-hint">Bisa juga seret file ke halaman editor.</p>
+    </section>
+    <section class="bs-sec" data-bs-sec="export" hidden>
+      <h1>Simpan sebagai</h1>
+      <div class="bs-list">
+        <button data-export="docx"><svg><use href="#i-save"/></svg><span><b>Dokumen Word (.docx)</b><small>Format terbaik untuk Microsoft Word, Google Docs, LibreOffice</small></span></button>
+        <button data-export="doc"><svg><use href="#i-save"/></svg><span><b>Word 97–2003 (.doc)</b><small>Untuk aplikasi lama. Gambar lebih aman di .docx</small></span></button>
+        <button data-export="pdf"><svg><use href="#i-pdf"/></svg><span><b>PDF (unduh langsung)</b><small>Satu klik, halaman berupa gambar resolusi tinggi</small></span></button>
+        <button data-export="pdf-print"><svg><use href="#i-print"/></svg><span><b>PDF via dialog cetak</b><small>Pilih "Simpan sebagai PDF". Teks tetap bisa dipilih dan dicari</small></span></button>
+        <button data-export="html"><svg><use href="#i-save"/></svg><span><b>Halaman web (.html)</b></span></button>
+        <button data-export="txt"><svg><use href="#i-save"/></svg><span><b>Teks biasa (.txt)</b></span></button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= Floating UI ================= -->
+<div class="find" id="findBar" hidden>
+  <div class="find__row">
+    <input id="findInput" placeholder="Cari di dokumen" aria-label="Cari">
+    <span class="find__count" id="findCount"></span>
+    <button class="tb-btn" id="findPrev" title="Sebelumnya (Shift+Enter)"><svg style="transform:rotate(180deg)"><use href="#i-down"/></svg></button>
+    <button class="tb-btn" id="findNext" title="Berikutnya (Enter)"><svg><use href="#i-down"/></svg></button>
+    <button class="tb-btn" id="findClose" title="Tutup (Esc)"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="find__row" id="replaceRow" hidden>
+    <input id="replaceInput" placeholder="Ganti dengan" aria-label="Ganti dengan">
+    <button class="btn" id="replaceOne">Ganti</button>
+    <button class="btn" id="replaceAll">Ganti semua</button>
+  </div>
+</div>
+
+<div class="img-tools" id="imgTools" hidden>
+  <button data-imgw="25">25%</button><button data-imgw="50">50%</button><button data-imgw="75">75%</button><button data-imgw="100">100%</button>
+  <span class="tb-sep"></span>
+  <button data-imga="left" title="Kiri"><svg><use href="#i-al"/></svg></button>
+  <button data-imga="center" title="Tengah"><svg><use href="#i-ac"/></svg></button>
+  <button data-imga="right" title="Kanan"><svg><use href="#i-ar"/></svg></button>
+  <span class="tb-sep"></span>
+  <span class="tb-sep"></span>
+  <button data-imgwrap="inline" title="Sebaris dengan teks">Sebaris</button>
+  <button data-imgwrap="left" title="Gambar di kiri, teks mengalir di kanan">Teks kanan</button>
+  <button data-imgwrap="right" title="Gambar di kanan, teks mengalir di kiri">Teks kiri</button>
+  <button data-imgalt title="Teks alternatif (alt text)">Alt</button>
+  <span class="tb-sep"></span>
+  <button data-imgdel title="Hapus gambar"><svg><use href="#i-trash"/></svg></button>
+</div>
+
+<dialog class="dialog" id="promptDialog">
+  <form method="dialog" id="promptForm">
+    <h2 id="promptTitle">Judul</h2>
+    <div id="promptFields"></div>
+    <div class="dialog__actions">
+      <button value="cancel" class="btn">Batal</button>
+      <button value="ok" class="btn btn--primary" id="promptOk">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="pageSetupDialog">
+  <form method="dialog">
+    <h2>Pengaturan halaman</h2>
+    <div class="ps-grid">
+      <label class="field">Atas (cm)<input type="number" name="top" step="0.01" min="0" max="10"></label>
+      <label class="field">Bawah (cm)<input type="number" name="bottom" step="0.01" min="0" max="10"></label>
+      <label class="field">Kiri (cm)<input type="number" name="left" step="0.01" min="0" max="10"></label>
+      <label class="field">Kanan (cm)<input type="number" name="right" step="0.01" min="0" max="10"></label>
+      <label class="field">Ukuran kertas<select name="size"><option>A4</option><option value="F4">F4 / Folio</option><option>Letter</option><option>Legal</option><option>A5</option></select></label>
+      <label class="field">Orientasi<select name="orient"><option value="portrait">Potret</option><option value="landscape">Lanskap</option></select></label>
+    </div>
+    <div class="ps-presets">
+      <span class="muted small">Preset:</span>
+      <button type="button" class="btn btn--sm" data-ps="normal">Normal</button>
+      <button type="button" class="btn btn--sm" data-ps="narrow">Sempit</button>
+      <button type="button" class="btn btn--sm" data-ps="moderate">Sedang</button>
+      <button type="button" class="btn btn--sm" data-ps="wide">Lebar</button>
+      <button type="button" class="btn btn--sm" data-ps="skripsi">Skripsi</button>
+    </div>
+    <div class="dialog__actions">
+      <button value="cancel" class="btn">Batal</button>
+      <button value="ok" class="btn btn--primary">Terapkan</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="countDialog">
+  <h2>Jumlah kata</h2>
+  <dl class="count-grid" id="countGrid"></dl>
+  <form method="dialog" class="dialog__actions"><button class="btn btn--primary">Tutup</button></form>
+</dialog>
+
+<dialog class="dialog" id="signDialog">
+  <h2>Tanda tangan</h2>
+  <p class="muted">Gambar tanda tangan di kotak ini, lalu klik halaman PDF untuk menempatkannya.</p>
+  <canvas id="signPad" width="520" height="200"></canvas>
+  <div class="dialog__actions">
+    <button class="btn" id="signClear">Bersihkan</button>
+    <span style="flex:1"></span>
+    <button class="btn" id="signCancel">Batal</button>
+    <button class="btn btn--primary" id="signUse">Pakai</button>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="aiSettings">
+  <form method="dialog" id="aiSettingsForm">
+    <h2>Pengaturan asisten AI</h2>
+    <div class="field">Penyedia
+      <div class="pv" id="aiPv">
+        <button type="button" class="pv-btn" id="aiPvBtn" aria-haspopup="listbox" aria-expanded="false">
+          <span class="pv-ico" id="aiPvIco"></span>
+          <span class="pv-txt"><b id="aiPvName"></b><small id="aiPvDesc"></small></span>
+          <svg class="pv-caret"><use href="#i-down"/></svg>
+        </button>
+        <div class="pv-menu" id="aiPvMenu" role="listbox" hidden>
+          <button type="button" role="option" data-pv="groq"><span class="pv-ico pv-groq">G</span><span class="pv-txt"><b>Groq</b><small>Tier gratis, sangat cepat</small></span></button>
+          <button type="button" role="option" data-pv="openai"><span class="pv-ico pv-openai">O</span><span class="pv-txt"><b>OpenAI</b><small>GPT-4o dan sejenisnya, berbayar</small></span></button>
+          <button type="button" role="option" data-pv="gemini"><span class="pv-ico pv-gemini">✦</span><span class="pv-txt"><b>Google Gemini</b><small>Ada kuota gratis di AI Studio</small></span></button>
+          <button type="button" role="option" data-pv="openrouter"><span class="pv-ico pv-openrouter">R</span><span class="pv-txt"><b>OpenRouter</b><small>Satu key untuk banyak model</small></span></button>
+          <button type="button" role="option" data-pv="custom"><span class="pv-ico pv-custom">⌘</span><span class="pv-txt"><b>Kustom</b><small>Ollama, LM Studio, atau server sendiri</small></span></button>
+        </div>
+      </div>
+      <select id="aiProvider" hidden>
+        <option value="groq">Groq</option><option value="openai">OpenAI</option><option value="gemini">Google Gemini</option>
+        <option value="openrouter">OpenRouter</option><option value="custom">Kustom</option>
+      </select>
+    </div>
+    <p class="muted small" id="aiProviderHelp"></p>
+    <label class="field" id="aiBaseField" hidden>Alamat API (kompatibel OpenAI)
+      <input type="text" id="aiBase" placeholder="http://localhost:11434/v1" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="field">API key
+      <input type="password" id="aiKey" placeholder="" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="field">Model
+      <input type="text" id="aiModel" list="aiModelList" autocomplete="off" spellcheck="false">
+      <datalist id="aiModelList"></datalist>
+    </label>
+    <p class="muted small" id="modelHint"></p>
+    <label class="check"><input type="checkbox" id="optKlip" checked> Tampilkan maskot Klip dan saran otomatis</label>
+    <div class="dialog__actions">
+      <button type="button" class="btn" id="testKey">Tes koneksi</button>
+      <span style="flex:1"></span>
+      <button value="cancel" class="btn">Batal</button>
+      <button value="ok" class="btn btn--primary" id="aiSave">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="pp" id="printPreview" hidden>
+  <div class="pp__bar">
+    <svg><use href="#i-preview"/></svg><b>Pratinjau cetak</b><span class="pp__info" id="ppInfo"></span>
+    <span style="flex:1"></span>
+    <button class="tb-btn" id="ppOut" title="Perkecil">−</button><span class="pp__zoom" id="ppZoomVal">100%</span><button class="tb-btn" id="ppIn" title="Perbesar">+</button>
+    <button class="btn btn--sm" id="ppFit">Pas lebar</button>
+    <button class="btn btn--primary" id="ppPrint">Cetak…</button>
+    <button class="btn" id="ppClose">Tutup</button>
+  </div>
+  <div class="pp__body" id="ppBody"><div class="pp__pages" id="ppPages"></div></div>
+</div>
+
+<div class="klip" id="klip" data-state="idle" hidden>
+  <div class="klip-bubble" id="klipBubble" hidden>
+    <button type="button" class="klip-x" id="klipX" aria-label="Tutup">×</button>
+    <div class="klip-msg" id="klipMsg"></div>
+    <div class="klip-acts" id="klipActs"></div>
+  </div>
+  <button type="button" class="klip-body" id="klipBody" title="Klip: klik untuk bertanya" aria-label="Buka asisten Klip">
+    <svg class="klip-svg" viewBox="0 0 100 140" aria-hidden="true">
+      <g transform="translate(50 64) rotate(-45) scale(3.0) translate(-12 -12)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="#6b737d" stroke-width="2.1"/><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="url(#kg)" stroke-width="1.5"/></g>
+      <g class="klip-eye"><ellipse cx="41" cy="43" rx="6" ry="7.5" fill="#fff" stroke="#333" stroke-width="1.2"/><circle class="klip-pupil" cx="42" cy="44.5" r="2.6" fill="#111"/></g>
+      <g class="klip-eye"><ellipse cx="57" cy="43" rx="6" ry="7.5" fill="#fff" stroke="#333" stroke-width="1.2"/><circle class="klip-pupil" cx="58" cy="44.5" r="2.6" fill="#111"/></g>
+      <path class="klip-brow" d="M35 32q6-4 12 0M52 32q6-4 12 0" stroke="#333" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </svg>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="busy" id="busy" hidden><div class="busy__box"><span class="spinner"></span><span id="busyText">Memproses…</span></div></div>
+<div class="drop-hint" id="dropHint"><p>Lepaskan untuk membuka file</p></div>
+
+<input type="file" id="openInput" accept=".docx,.doc,.html,.htm,.txt,.md,.pdf" hidden>
+<input type="file" id="pdfInput" accept="application/pdf,.pdf" hidden>
+<input type="file" id="imgInput" accept="image/*" hidden>
+
+<script src="lib/purify.min.js"></script>
+<script src="lib/marked.min.js"></script>
+<script src="lib/mammoth.browser.min.js"></script>
+<script src="lib/docx.umd.js"></script>
+<script src="lib/html2canvas.min.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/export.js"></script>
+<script src="js/pdf-editor.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/clippy.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
