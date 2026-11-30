@@ -185,6 +185,10 @@ for f in js/*.js; do node --check "$f"; done
 
 The paperclip shape used by Klip is based on the paperclip icon from [Feather Icons](https://feathericons.com) (MIT).
 
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md) for what is planned next (reliability and data, serious document writing, PDF and AI, distribution).
+
 ## Author
 
 Created and maintained by **Agus Cahyono** ([@balitax](https://github.com/balitax)).
