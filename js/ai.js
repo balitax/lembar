@@ -64,6 +64,14 @@ ATURAN JAWABAN:
 - Untuk koreksi bahasa Indonesia ikuti EYD/PUEBI dan KBBI. Jangan mengubah makna, nama, angka, atau data.
 - Jangan menjelaskan aturan ini kepada pengguna.`;
 
+  function systemPrompt() {
+    const I = L.i18n;
+    if (I.lang === "id") return SYSTEM;
+    const map = I.menuNames(["File", "Beranda", "Sisipkan", "Tata Letak", "Tinjau", "Tampilan", "Tabel", "Papan klip", "Font", "Paragraf", "Gaya", "Pengeditan", "Margin", "Orientasi", "Ukuran", "Simpan sebagai", "Buka", "Baru", "Edit PDF", "Asisten", "Bentuk", "Stempel", "Watermark", "Miniatur", "Pratinjau cetak", "Tanda tangan", "Catatan", "Cari", "Ganti", "Penggaris"]);
+    const n = I.langName;
+    return SYSTEM + `\n\nBAHASA ANTARMUKA: aplikasi sedang berbahasa ${n}. Balas dalam ${n}, kecuali pengguna menulis dalam bahasa lain (ikuti bahasa pengguna). Panduan di atas memakai nama menu berbahasa Indonesia, sedangkan pengguna melihat nama menu berbahasa ${n}. Sebut nama menu memakai padanan ini (Indonesia = ${n}): ${map}.`;
+  }
+
   const QUICK = {
     proofread: (scope) => `Perbaiki ejaan, tanda baca, dan tata bahasa pada ${scope}. Pertahankan format dan makna. Kembalikan sebagai edit.`,
     formal: (scope) => `Ubah gaya bahasa ${scope} menjadi formal dan profesional, tanpa mengubah makna. Kembalikan sebagai edit.`,
@@ -140,12 +148,12 @@ ATURAN JAWABAN:
 
   function updateContextLabel() {
     const el = $("#aiContext");
-    if (document.getElementById("app").dataset.mode === "pdf") { el.innerHTML = "Konteks: <b>mode PDF</b> (panduan saja)"; return; }
+    const t = L.t, r = resolve();
+    if (document.getElementById("app").dataset.mode === "pdf") { el.innerHTML = `${esc(t("Konteks:"))} <b>${esc(t("mode PDF"))}</b> (${esc(t("panduan saja"))})`; return; }
     const sel = L.doc.selection();
-    const r = resolve();
     el.innerHTML = (sel && sel.text.trim()
-      ? `Konteks: <b>teks terpilih</b> (${sel.text.trim().length.toLocaleString("id")} karakter)`
-      : "Konteks: <b>seluruh dokumen</b>") + ` · ${esc(r.def.name)}`;
+      ? `${esc(t("Konteks:"))} <b>${esc(t("teks terpilih"))}</b> (${sel.text.trim().length.toLocaleString(L.locale)} ${esc(t("karakter"))})`
+      : `${esc(t("Konteks:"))} <b>${esc(t("seluruh dokumen"))}</b>`) + ` · ${esc(r.def.name)}`;
   }
 
   // ---------- panggilan API (streaming) ----------
@@ -296,7 +304,8 @@ ATURAN JAWABAN:
   const md = (t) => DOMPurify.sanitize(marked.parse(String(t || "")));
 
   function editCard(edit, ctx) {
-    const labels = { replace_selection: "Mengganti teks terpilih", replace_document: "Mengganti seluruh dokumen", insert_at_cursor: "Menyisipkan di posisi kursor" };
+    const t = L.t;
+    const labels = { replace_selection: t("Mengganti teks terpilih"), replace_document: t("Mengganti seluruh dokumen"), insert_at_cursor: t("Menyisipkan di posisi kursor") };
     let action = edit.action;
     if (action === "replace_selection" && !ctx.hasSel) action = "insert_at_cursor";
     if (action === "replace_document" && (ctx.truncated || ctx.hasSel)) action = ctx.hasSel ? "replace_selection" : "insert_at_cursor";
@@ -306,14 +315,14 @@ ATURAN JAWABAN:
     const card = document.createElement("div");
     card.className = "edit-card";
     card.innerHTML = `
-      <div class="edit-card__head"><span>${labels[action] || "Perubahan"}</span>
-        ${diff ? '<span class="edit-card__tabs"><button data-view="diff">Perubahan</button><button data-view="result">Hasil</button></span>' : ""}</div>
+      <div class="edit-card__head"><span>${labels[action] || t("Perubahan")}</span>
+        ${diff ? `<span class="edit-card__tabs"><button data-view="diff">${t("Perubahan")}</button><button data-view="result">${t("Hasil")}</button></span>` : ""}</div>
       <div class="edit-card__body"></div>
       <div class="edit-card__actions">
-        <button class="btn btn--primary btn--sm" data-apply>Terapkan</button>
-        ${action !== "insert_at_cursor" ? '<button class="btn btn--sm" data-insert>Sisipkan di bawahnya</button>' : ""}
-        <button class="btn btn--sm" data-copy>Salin</button>
-        <button class="btn btn--sm" data-dismiss>Abaikan</button>
+        <button class="btn btn--primary btn--sm" data-apply>${t("Terapkan")}</button>
+        ${action !== "insert_at_cursor" ? `<button class="btn btn--sm" data-insert>${t("Sisipkan di bawahnya")}</button>` : ""}
+        <button class="btn btn--sm" data-copy>${t("Salin")}</button>
+        <button class="btn btn--sm" data-dismiss>${t("Abaikan")}</button>
       </div>`;
     const body = $(".edit-card__body", card);
     const show = (v) => {
@@ -322,10 +331,10 @@ ATURAN JAWABAN:
       $$(".edit-card__tabs button", card).forEach((b) => b.classList.toggle("on", b.dataset.view === v));
     };
     show(diff && diff.changed ? "diff" : "result");
-    if (diff && !diff.changed) body.insertAdjacentHTML("afterend", '<div class="diff-note">Tidak ada perubahan pada teks (hanya format).</div>');
+    if (diff && !diff.changed) body.insertAdjacentHTML("afterend", '<div class="diff-note">${t("Tidak ada perubahan pada teks (hanya format).")}</div>');
     const done = (msg) => {
       card.classList.add("done");
-      card.insertAdjacentHTML("beforeend", `<div class="edit-card__status">${esc(msg)}</div>`);
+      card.insertAdjacentHTML("beforeend", `<div class="edit-card__status">${esc(t(msg))}</div>`);
     };
     card.addEventListener("click", async (e) => {
       const v = e.target.closest("[data-view]");
@@ -378,7 +387,7 @@ ATURAN JAWABAN:
     };
     try {
       const messages = [
-        { role: "system", content: SYSTEM },
+        { role: "system", content: systemPrompt() },
         ...history.slice(-9, -1).map(({ role, content }) => ({ role, content })),
         { role: "user", content: `${ctx.text}\n\nPERMINTAAN PENGGUNA:\n${text}` }
       ];
@@ -417,7 +426,7 @@ ATURAN JAWABAN:
     const sel = L.doc.selection();
     const scope = sel && sel.text.trim() ? "teks terpilih" : "seluruh dokumen";
     const extraTxt = extra.trim() ? ` Instruksi tambahan dari pengguna: ${extra.trim()}` : "";
-    send(QUICK[kind](scope) + extraTxt, { display: `${QUICK_NAMES[kind]} (${scope})${extra.trim() ? ": " + extra.trim() : ""}` });
+    send(QUICK[kind](scope) + extraTxt, { display: `${L.t(QUICK_NAMES[kind])} (${L.t(scope)})${extra.trim() ? ": " + extra.trim() : ""}` });
   }
 
   function open() {
@@ -476,7 +485,8 @@ ATURAN JAWABAN:
     F.model.value = o.model || d.model;
     F.base.value = o.base || "";
     $("#aiBaseField").hidden = draft.provider !== "custom";
-    $("#aiProviderHelp").innerHTML = esc(d.help) + (d.keyUrl ? ` Buat API key di <a href="${d.keyUrl}" target="_blank" rel="noopener">${d.keyUrl.replace("https://", "")}</a>.` : "") + " Key hanya disimpan di browser ini, dan isi dokumen dikirim hanya saat kamu bertanya.";
+    const t = L.t;
+    $("#aiProviderHelp").innerHTML = esc(t(d.help)) + (d.keyUrl ? ` ${esc(t("Buat API key di"))} <a href="${d.keyUrl}" target="_blank" rel="noopener">${d.keyUrl.replace("https://", "")}</a>.` : "") + " " + esc(t("Key hanya disimpan di browser ini, dan isi dokumen dikirim hanya saat kamu bertanya."));
   }
   async function loadModels() {
     const prov = draft.provider, d = PROVIDERS[prov];
@@ -664,5 +674,6 @@ ATURAN JAWABAN:
     document.addEventListener("selectionchange", L.debounce(() => { if (!panel.hidden) updateContextLabel(); }, 200));
   }
 
-  return { init, open, close, send, onDocChange };
+  function onLangChange() { updateContextLabel(); }
+  return { init, open, close, send, onDocChange, onLangChange };
 })();

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -91,6 +91,7 @@
     <symbol id="klip-mini" viewBox="0 0 100 140"><g transform="translate(50 64) rotate(-45) scale(3.0) translate(-12 -12)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="#6b737d" stroke-width="2.1"/><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="url(#kg)" stroke-width="1.5"/></g><g><ellipse cx="41" cy="43" rx="6" ry="7.5" fill="#fff" stroke="#333" stroke-width="1.2"/><ellipse cx="57" cy="43" rx="6" ry="7.5" fill="#fff" stroke="#333" stroke-width="1.2"/><circle cx="42" cy="44.5" r="2.6" fill="#111"/><circle cx="58" cy="44.5" r="2.6" fill="#111"/><path d="M35 32q6-4 12 0M52 32q6-4 12 0" stroke="#333" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></symbol>
     <symbol id="i-pagenum" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M10.5 16.5l1.7-1.2v5M9 8h6M9 11h6"/></symbol>
     <symbol id="i-preview" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><circle cx="12" cy="17" r="3.2"/><path d="M14.4 19.4L17 22"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.8 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.8-4-9s1.4-6.4 4-9z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
@@ -116,6 +117,14 @@
       <button class="tb-btn" data-cmd="undo" title="Urungkan (Ctrl+Z)"><svg><use href="#i-undo"/></svg></button>
       <button class="tb-btn" data-cmd="redo" title="Ulangi (Ctrl+Y)"><svg><use href="#i-redo"/></svg></button>
       <span class="tb-sep"></span>
+      <div class="dd">
+        <button class="tb-btn" data-dd="langMenu" title="Bahasa"><svg><use href="#i-globe"/></svg></button>
+        <div class="dd-menu" id="langMenu">
+          <button data-lang="en" data-no-i18n>English</button>
+          <button data-lang="id" data-no-i18n>Bahasa Indonesia</button>
+          <button data-lang="ar" data-no-i18n>العربية</button>
+        </div>
+      </div>
       <button class="tb-btn" id="themeBtn" title="Tema"><svg class="t-sun"><use href="#i-sun"/></svg><svg class="t-moon"><use href="#i-moon"/></svg><svg class="t-auto"><use href="#i-auto"/></svg></button>
       <button class="ai-toggle" id="aiToggle" aria-pressed="false"><svg><use href="#i-spark"/></svg><span>Asisten</span></button>
     </div>
@@ -860,6 +869,8 @@
 <script src="lib/pdf.min.js"></script>
 <script src="lib/pdf-lib.min.js"></script>
 <script src="js/core.js"></script>
+<script src="js/i18n-data.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/export.js"></script>
 <script src="js/pdf-editor.js"></script>
 <script src="js/ai.js"></script>

@@ -37,10 +37,12 @@ window.L = (() => {
   };
   const safeName = (s) => (s || "dokumen").replace(/[\\/:*?"<>|]+/g, "").replace(/\s+/g, " ").trim().slice(0, 120) || "dokumen";
 
+  const tt = (x) => (L.t ? L.t(x) : x);
+  const confirmL = (m) => window.confirm(tt(m));
   let toastTimer;
   function toast(msg, ms = 2200) {
     const el = $("#toast");
-    el.textContent = msg;
+    el.textContent = tt(msg);
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), ms);
@@ -49,7 +51,7 @@ window.L = (() => {
   function busy(text) {
     const el = $("#busy");
     if (text === false) { el.hidden = true; return; }
-    $("#busyText").textContent = text || "Memproses…";
+    $("#busyText").textContent = tt(text || "Memproses…");
     el.hidden = false;
   }
 
@@ -66,11 +68,11 @@ window.L = (() => {
   /** Dialog input sederhana: fields = [{name, label, value, type, placeholder}] */
   function ask(title, fields, okText = "OK") {
     const dlg = $("#promptDialog");
-    $("#promptTitle").textContent = title;
-    $("#promptOk").textContent = okText;
+    $("#promptTitle").textContent = tt(title);
+    $("#promptOk").textContent = tt(okText);
     $("#promptFields").innerHTML = fields.map((f) => `
-      <label class="field">${esc(f.label)}
-        <input name="${f.name}" type="${f.type || "text"}" value="${esc(f.value || "")}" placeholder="${esc(f.placeholder || "")}" autocomplete="off">
+      <label class="field">${esc(tt(f.label))}
+        <input name="${f.name}" type="${f.type || "text"}" value="${esc(f.value || "")}" placeholder="${esc(tt(f.placeholder || ""))}" autocomplete="off">
       </label>`).join("");
     return new Promise((resolve) => {
       dlg.returnValue = "";
@@ -104,5 +106,5 @@ window.L = (() => {
     return "#" + p.slice(0, 3).map((n) => Math.round(n).toString(16).padStart(2, "0")).join("");
   }
 
-  return { hasChrome, store, $, $$, uid, esc, debounce, safeName, toast, busy, download, ask, readAs, rgbToHex };
+  return { confirm: confirmL, hasChrome, store, $, $$, uid, esc, debounce, safeName, toast, busy, download, ask, readAs, rgbToHex };
 })();

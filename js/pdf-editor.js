@@ -28,7 +28,7 @@ L.pdf = (() => {
 
   // ---------- open / close ----------
   async function open(file) {
-    if (changed() && !confirm("PDF yang sedang dibuka punya perubahan yang belum disimpan. Buka PDF lain?")) return;
+    if (changed() && !L.confirm("PDF yang sedang dibuka punya perubahan yang belum disimpan. Buka PDF lain?")) return;
     busy("Membuka PDF…");
     try {
       const bytes = new Uint8Array(await readAs(file, "readAsArrayBuffer"));
@@ -61,7 +61,7 @@ L.pdf = (() => {
 
   function close(force) {
     if (!state) { L.doc.setMode("doc"); return; }
-    if (!force && changed() && !confirm("Tutup PDF tanpa menyimpan perubahan?")) return;
+    if (!force && changed() && !L.confirm("Tutup PDF tanpa menyimpan perubahan?")) return;
     state = null; anns = []; history = [];
     if (observer) observer.disconnect();
     wrap.innerHTML = "";
@@ -485,7 +485,7 @@ L.pdf = (() => {
     const visible = state.pages.filter((p) => !p.deleted);
     if (visible.length <= 1) { toast("PDF minimal harus punya satu halaman"); return; }
     const pg = state.pages[activePage];
-    if (!confirm(`Hapus halaman ${visibleNumber(activePage)}?`)) return;
+    if (!L.confirm(`Hapus halaman ${visibleNumber(activePage)}?`)) return;
     pg.deleted = true;
     state.dirty = true;
     anns = anns.filter((a) => a.page !== pg.index);

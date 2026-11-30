@@ -807,3 +807,39 @@ body:has(.app.focus-mode) .klip { display: none; }
 .editor table td, .editor table th { width: auto !important; max-width: none !important; min-width: 0 !important; overflow-wrap: anywhere; word-break: normal; }
 .editor table img { max-width: 100% !important; height: auto !important; }
 .editor table pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* =============== Bahasa: RTL (Arab) =============== */
+/* area dokumen tetap tata letak kertas; arah teks tiap paragraf ditentukan isinya */
+.canvas, .ruler, .doc-wrap, .page, .bounds, .pp__body, .pp__pages, .pp-page, .pdf-wrap { direction: ltr; }
+.editor p, .editor h1, .editor h2, .editor h3, .editor h4, .editor li, .editor blockquote, .editor pre, .editor td, .editor th, .hf p, .hf-ov p { unicode-bidi: plaintext; text-align: start; }
+.editor [style*="text-align"] { unicode-bidi: plaintext; }
+.editor li { text-align: start; }
+
+[dir="rtl"] .klip { right: auto; left: 20px; align-items: flex-start; }
+[dir="rtl"] body:has(#aiPanel:not([hidden])) .klip, body:has(#aiPanel:not([hidden])) [dir="rtl"] .klip { left: 388px; right: auto; }
+:root[dir="rtl"] body:has(#aiPanel:not([hidden])) .klip { left: 388px; right: auto; }
+:root[dir="rtl"] .klip-bubble { margin: 0 0 14px 6px; padding: 11px 14px 10px 26px; }
+:root[dir="rtl"] .klip-bubble::after { right: auto; left: 26px; }
+:root[dir="rtl"] .klip-x { right: auto; left: 6px; }
+:root[dir="rtl"] .ai { margin: 0 0 8px 8px; }
+:root[dir="rtl"] .find { right: auto; left: 24px; }
+:root[dir="rtl"] .group + .group::before { left: auto; right: 0; }
+:root[dir="rtl"] .ribbon .dd-menu button, :root[dir="rtl"] .dd-menu button, :root[dir="rtl"] .pv-btn, :root[dir="rtl"] .pv-menu button, :root[dir="rtl"] .ai-slash button, :root[dir="rtl"] .bs-card, :root[dir="rtl"] .bs-list button, :root[dir="rtl"] .bs-nav button { text-align: start !important; }
+:root[dir="rtl"] .ribbon .dd-menu button, :root[dir="rtl"] .dd-menu button { padding: 6px 12px 6px 30px; }
+:root[dir="rtl"] .dd-menu button.on::after, :root[dir="rtl"] .pv-menu button[aria-selected="true"]::after { right: auto; left: 12px; }
+:root[dir="rtl"] .pv-menu button { padding: 7px 8px 7px 34px; }
+:root[dir="rtl"] .pv-menu button[aria-selected="true"]::after { left: 14px; }
+:root[dir="rtl"] .sel { background-position: left 8px center; padding: 0 9px 0 24px; }
+:root[dir="rtl"] .field select { background-position: left 12px center; padding: 0 10px 0 30px; }
+:root[dir="rtl"] .msg--bot { margin-left: 0; margin-right: 34px; }
+:root[dir="rtl"] .msg--bot::before { left: auto; right: -34px; }
+:root[dir="rtl"] .msg--bot::after { left: auto; right: -6px; transform: rotate(-135deg); }
+:root[dir="rtl"] .klip-bubble--static::after { left: auto; right: -7px; transform: rotate(-45deg); }
+:root[dir="rtl"] .msg--user { border-radius: 14px 14px 14px 4px; }
+:root[dir="rtl"] .ai-slash b { min-width: 84px; }
+:root[dir="rtl"] .ai__title small { margin-left: 0; margin-right: 2px; }
+:root[dir="rtl"] .thumbs { border-right: 0; border-left: 1px solid var(--line); }
+:root[dir="rtl"] .tp-grid, :root[dir="rtl"] .dd-menu.palette, :root[dir="rtl"] .dd-menu.symbols { direction: ltr; }
+:root[dir="rtl"] .edit-card__tabs { direction: ltr; }
+:root[dir="rtl"] .typing { direction: ltr; }
+:root[dir="rtl"] .bs-nav .bs-back svg { transform: scaleX(-1); }

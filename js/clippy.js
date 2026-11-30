@@ -24,12 +24,12 @@ L.klip = (() => {
   function hideBubble() { bubble.hidden = true; clearTimeout(hideTimer); }
   function say(text, actions = [], { ttl = 15000 } = {}) {
     if (!cfg.on) return;
-    msg.textContent = text;
+    msg.textContent = L.t(text);
     acts.innerHTML = "";
     actions.forEach((a) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = a.label;
+      b.textContent = L.t(a.label);
       b.onclick = () => { hideBubble(); if (a.run) a.run(); };
       acts.appendChild(b);
     });
@@ -88,7 +88,7 @@ L.klip = (() => {
     pdf: {
       when: () => app().dataset.mode === "pdf",
       msg: "Kamu sedang membuka PDF. Mau tahu cara menambah tanda tangan, stempel, atau watermark?",
-      yes: () => { if (L.ai) { L.ai.open(); L.ai.send("Bagaimana cara menambah tanda tangan, stempel, dan watermark di PDF?"); } }
+      yes: () => { if (L.ai) { L.ai.open(); L.ai.send(L.t("Bagaimana cara menambah tanda tangan, stempel, dan watermark di PDF?")); } }
     }
   };
   function tick() {

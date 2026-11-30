@@ -31,8 +31,9 @@
   let activeId = null;
 
   // =================== Templates ===================
-  const today = () => new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
-  const TEMPLATES = {
+  const today = () => new Date().toLocaleDateString(L.locale, { day: "numeric", month: "long", year: "numeric" });
+const todayL = () => new Date().toLocaleDateString(L.locale, { day: "numeric", month: "long", year: "numeric" });
+  const TPL_ID = {
     welcome: () => `<h1 class="doc-title">Selamat datang di Lembar</h1>
 <p>Lembar adalah editor dokumen di browser dengan alat yang mirip Microsoft Word. Semua perubahan <b>tersimpan otomatis</b> di perangkat ini.</p>
 <h1>Mulai dari mana?</h1>
@@ -63,6 +64,70 @@
 <h2>Peserta</h2><ul><li></li></ul><h2>Agenda</h2><ol><li></li></ol><h2>Pembahasan</h2><p></p>
 <h2>Tindak lanjut</h2><table class="t-header"><tbody><tr><td>Tugas</td><td>PIC</td><td>Tenggat</td></tr><tr><td></td><td></td><td></td></tr></tbody></table>`
   };
+
+  const TPL_EN = {
+    welcome: () => `<h1 class="doc-title">Welcome to Lembar</h1>
+<p>Lembar is an in-browser document editor with tools similar to Microsoft Word. All changes are <b>saved automatically</b> on this device.</p>
+<h1>Where do I start?</h1>
+<ul><li>Text and paragraph formatting is on the <b>Home</b> tab: font, size, color, highlight, bullets, alignment, and the styles gallery.</li>
+<li>Tables, pictures, links, page breaks, headers &amp; footers are on the <b>Insert</b> tab.</li>
+<li>Paper size (A4, F4, Letter), margins, and orientation are on the <b>Layout</b> tab.</li>
+<li>Save to <b>DOCX, DOC, PDF</b>, HTML, or TXT from <b>File → Save as</b>.</li>
+<li>Open a PDF via <b>File → Edit PDF</b> to add text, drawings, highlights, and signatures.</li></ul>
+<h2>AI assistant</h2>
+<p>Click the <b>Assistant</b> button at the top right. Ask how to use a feature, or select a paragraph and ask the assistant to fix spelling, summarize, or change its tone.</p>
+<table class="t-header"><tbody><tr><td>Shortcut</td><td>Function</td></tr><tr><td>Ctrl + B / I / U</td><td>Bold, italic, underline</td></tr><tr><td>Ctrl + Enter</td><td>Page break</td></tr><tr><td>Ctrl + F / H</td><td>Find / replace</td></tr></tbody></table>
+<p>Delete this text and start writing.</p>`,
+    blank: () => "<p><br></p>",
+    letter: () => `<p style="text-align:center"><b>ORGANIZATION NAME</b><br>Full address, City, Postal Code<br>Tel. (021) 000000 | email@organization.com</p><hr>
+<p style="text-align:right">${todayL()}</p>
+<p>Ref.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 001/ABC/${new Date().getFullYear()}<br>Enclosure&nbsp;: -<br>Subject&nbsp;&nbsp;&nbsp;: <b>Meeting Invitation</b></p>
+<p>To:<br>Recipient Name<br>Address</p>
+<p>Dear Sir/Madam,</p>
+<p style="text-align:justify">With regard to … (write the body of the letter here).</p>
+<p style="text-align:justify">Thank you for your attention and cooperation.</p>
+<p style="margin-left:9cm">Sincerely,<br><br><br><br><b>Signatory Name</b><br>Title</p>`,
+    report: () => `<h1 class="doc-title">Report Title</h1><p><i>Prepared by: Name | ${todayL()}</i></p>
+<h1>Summary</h1><p>Write a short summary of the key findings in 3–5 sentences.</p>
+<h1>Background</h1><p>…</p><h1>Results</h1><h2>Finding 1</h2><p>…</p><h2>Finding 2</h2><p>…</p>
+<h1>Recommendations</h1><ol><li>…</li><li>…</li></ol>`,
+    minutes: () => `<h1 class="doc-title">Meeting Minutes</h1>
+<table class="t-header"><tbody><tr><td>Date</td><td>${todayL()}</td></tr><tr><td>Time</td><td>09:00–10:00</td></tr><tr><td>Place</td><td>Meeting room / online</td></tr><tr><td>Note taker</td><td></td></tr></tbody></table>
+<h2>Attendees</h2><ul><li></li></ul><h2>Agenda</h2><ol><li></li></ol><h2>Discussion</h2><p></p>
+<h2>Follow-ups</h2><table class="t-header"><tbody><tr><td>Task</td><td>Owner</td><td>Deadline</td></tr><tr><td></td><td></td><td></td></tr></tbody></table>`
+  };
+  const TPL_AR = {
+    welcome: () => `<h1 class="doc-title">مرحباً بك في Lembar</h1>
+<p>Lembar محرر مستندات يعمل داخل المتصفح بأدوات تشبه Microsoft Word. تُحفظ جميع التغييرات <b>تلقائياً</b> على هذا الجهاز.</p>
+<h1>من أين أبدأ؟</h1>
+<ul><li>تنسيق النص والفقرات في تبويب <b>الرئيسية</b>: الخط والحجم واللون والتمييز والتعداد والمحاذاة ومعرض الأنماط.</li>
+<li>الجداول والصور والروابط وفواصل الصفحات والرأس والتذييل في تبويب <b>إدراج</b>.</li>
+<li>حجم الورق (A4 وF4 وLetter) والهوامش والاتجاه في تبويب <b>تخطيط الصفحة</b>.</li>
+<li>احفظ بصيغة <b>DOCX وDOC وPDF</b> أو HTML أو TXT من <b>ملف ← حفظ باسم</b>.</li>
+<li>افتح ملف PDF عبر <b>ملف ← تحرير PDF</b> لإضافة نص ورسم وتمييز وتوقيع.</li></ul>
+<h2>مساعد الذكاء الاصطناعي</h2>
+<p>انقر زر <b>المساعد</b> في الأعلى. اسأل عن كيفية استخدام ميزة، أو حدد فقرة واطلب من المساعد تصحيح الإملاء أو التلخيص أو تغيير الأسلوب.</p>
+<table class="t-header"><tbody><tr><td>الاختصار</td><td>الوظيفة</td></tr><tr><td>Ctrl + B / I / U</td><td>غامق، مائل، تسطير</td></tr><tr><td>Ctrl + Enter</td><td>فاصل صفحة</td></tr><tr><td>Ctrl + F / H</td><td>بحث / استبدال</td></tr></tbody></table>
+<p>احذف هذا النص وابدأ الكتابة.</p>`,
+    blank: () => "<p><br></p>",
+    letter: () => `<p style="text-align:center"><b>اسم الجهة</b><br>العنوان الكامل، المدينة، الرمز البريدي<br>هاتف: 000000 | البريد: email@organization.com</p><hr>
+<p style="text-align:left">${todayL()}</p>
+<p>الرقم: 001/ABC/${new Date().getFullYear()}<br>المرفقات: -<br>الموضوع: <b>دعوة لاجتماع</b></p>
+<p>السيد/السيدة المحترم(ة)<br>اسم المستلم<br>العنوان</p>
+<p>تحية طيبة وبعد،</p>
+<p style="text-align:justify">بالإشارة إلى … (اكتب نص الخطاب هنا).</p>
+<p style="text-align:justify">شاكرين لكم حسن اهتمامكم وتعاونكم.</p>
+<p style="text-align:left">وتفضلوا بقبول فائق الاحترام،<br><br><br><br><b>اسم الموقّع</b><br>المسمى الوظيفي</p>`,
+    report: () => `<h1 class="doc-title">عنوان التقرير</h1><p><i>إعداد: الاسم | ${todayL()}</i></p>
+<h1>الملخص</h1><p>اكتب ملخصاً موجزاً لأهم النتائج في 3–5 جمل.</p>
+<h1>الخلفية</h1><p>…</p><h1>النتائج</h1><h2>النتيجة 1</h2><p>…</p><h2>النتيجة 2</h2><p>…</p>
+<h1>التوصيات</h1><ol><li>…</li><li>…</li></ol>`,
+    minutes: () => `<h1 class="doc-title">محضر اجتماع</h1>
+<table class="t-header"><tbody><tr><td>التاريخ</td><td>${todayL()}</td></tr><tr><td>الوقت</td><td>09:00–10:00</td></tr><tr><td>المكان</td><td>قاعة الاجتماعات / عن بُعد</td></tr><tr><td>كاتب المحضر</td><td></td></tr></tbody></table>
+<h2>الحضور</h2><ul><li></li></ul><h2>جدول الأعمال</h2><ol><li></li></ol><h2>النقاش</h2><p></p>
+<h2>المتابعة</h2><table class="t-header"><tbody><tr><td>المهمة</td><td>المسؤول</td><td>الموعد النهائي</td></tr><tr><td></td><td></td><td></td></tr></tbody></table>`
+  };
+  const TEMPLATES = new Proxy({}, { get: (_, k) => (L.i18n.lang === "en" ? TPL_EN : L.i18n.lang === "ar" ? TPL_AR : TPL_ID)[k] });
 
   // =================== Theme ===================
   const mq = matchMedia("(prefers-color-scheme: dark)");
@@ -546,7 +611,7 @@
     const text = (sel.rangeCount && inEditable(sel.anchorNode) && sel.toString()) || editor.innerText;
     if (!text.trim()) return;
     const u = new SpeechSynthesisUtterance(text.slice(0, 30000));
-    u.lang = "id-ID";
+    u.lang = { en: "en-US", id: "id-ID", ar: "ar-SA" }[L.i18n.lang];
     u.onend = () => $("#speakBtn").classList.remove("on");
     $("#speakBtn").classList.add("on");
     speechSynthesis.speak(u);
@@ -559,9 +624,9 @@
     const noSpace = text.replace(/\s/g, "").length;
     const paras = $$("p,li,h1,h2,h3,h4,blockquote,pre", editor).filter((p) => p.innerText.trim()).length;
     $("#countGrid").innerHTML = `
-      <dt>Halaman (perkiraan)</dt><dd>${pageCount}</dd><dt>Kata</dt><dd>${words.toLocaleString("id")}</dd>
-      <dt>Karakter (tanpa spasi)</dt><dd>${noSpace.toLocaleString("id")}</dd><dt>Karakter (dengan spasi)</dt><dd>${chars.toLocaleString("id")}</dd>
-      <dt>Paragraf</dt><dd>${paras.toLocaleString("id")}</dd>`;
+      <dt>Halaman (perkiraan)</dt><dd>${pageCount}</dd><dt>Kata</dt><dd>${words.toLocaleString(L.locale)}</dd>
+      <dt>Karakter (tanpa spasi)</dt><dd>${noSpace.toLocaleString(L.locale)}</dd><dt>Karakter (dengan spasi)</dt><dd>${chars.toLocaleString(L.locale)}</dd>
+      <dt>Paragraf</dt><dd>${paras.toLocaleString(L.locale)}</dd>`;
     $("#countDialog").showModal();
   }
 
@@ -941,7 +1006,7 @@
       const p = document.createElement("p");
       p.className = "pn";
       p.style.textAlign = align;
-      p.textContent = PN_FMT[fmt];
+      p.textContent = L.t(PN_FMT[fmt]);
       if (pos === "header") hfHeader.prepend(p); else hfFooter.append(p);
     }
     afterChange();
@@ -1012,7 +1077,7 @@
   const ruler = $("#ruler"), rulerPage = $("#rulerPage"), rulerGuide = $("#rulerGuide");
   const rs = { pxcm: 0, w: 0, ml: 0, mr: 0 };
   const INDENT_SEL = "p,h1,h2,h3,h4,blockquote,pre";
-  const fmtCm = (v) => v.toLocaleString("id", { maximumFractionDigits: 2 }) + " cm";
+  const fmtCm = (v) => v.toLocaleString(L.locale, { maximumFractionDigits: 2 }) + " cm";
   const snap = (v) => Math.round(v * 10) / 10;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -1110,7 +1175,7 @@
       const d = docs[activeId];
       d.setup = { ...DEFAULT_SETUP, ...d.setup, mLeft: kind === "left" ? v : rs.ml, mRight: kind === "right" ? v : rs.mr };
       applySetup();
-      tip = (kind === "left" ? "Margin kiri: " : "Margin kanan: ") + fmtCm(v);
+      tip = L.t(kind === "left" ? "Margin kiri:" : "Margin kanan:") + " " + fmtCm(v);
     } else {
       const textW = rs.w - rs.ml - rs.mr;
       const dx = snap(cm - rs.ml) - rdrag.rel0;
@@ -1126,7 +1191,7 @@
       });
       updateIndents();
       const s0 = readIndent(rdrag.blocks[0]);
-      tip = kind === "first" ? "Baris pertama: " + fmtCm(s0.left + s0.ti) : "Indentasi kiri: " + fmtCm(s0.left);
+      tip = kind === "first" ? L.t("Baris pertama:") + " " + fmtCm(s0.left + s0.ti) : L.t("Indentasi kiri:") + " " + fmtCm(s0.left);
     }
     const col = rulerGuide.parentElement.getBoundingClientRect();
     rulerGuide.style.left = e.clientX - col.left + "px";
@@ -1167,7 +1232,7 @@
     const hs = tocHeadings();
     hs.forEach((h) => { if (!h.id) h.id = "h-" + uid(); });
     const rows = hs.map((h) => `<p class="toc-item toc-l${h.tagName[1]}" data-to="${h.id}"><span class="toc-t">${esc(h.textContent.trim())}</span><span class="toc-d"> </span><span class="toc-n">1</span></p>`).join("");
-    return `<div class="toc" data-toc contenteditable="false"><p class="toc-title">Daftar Isi</p>${rows || '<p class="toc-empty">Belum ada judul. Pakai gaya Heading 1–3, lalu perbarui daftar isi.</p>'}</div>`;
+    return `<div class="toc" data-toc contenteditable="false"><p class="toc-title">${L.t("Daftar Isi")}</p>${rows || `<p class="toc-empty">${L.t("Belum ada judul. Pakai gaya Heading 1–3, lalu perbarui daftar isi.")}</p>`}</div>`;
   }
   function fillTocPages(toc) {
     updateBounds(); // perkiraan pembagian halaman, sama dengan "Halaman X dari Y"
@@ -1357,7 +1422,7 @@
 
   const updateWords = debounce(() => {
     const n = (editor.innerText.match(/[\p{L}\p{N}'’-]+/gu) || []).length;
-    $("#stWords").textContent = n.toLocaleString("id") + " kata";
+    $("#stWords").textContent = n.toLocaleString(L.locale) + " kata";
   }, 300);
 
   function loadDoc(id) {
@@ -1384,7 +1449,7 @@
     requestAnimationFrame(updateBounds);
   }
 
-  function newDoc(html = TEMPLATES.blank(), name = "Dokumen tanpa judul", extra = {}) {
+  function newDoc(html = TEMPLATES.blank(), name = L.t("Dokumen tanpa judul"), extra = {}) {
     const id = uid();
     docs[id] = { id, name, html, header: "", footer: "", setup: { ...DEFAULT_SETUP }, created: Date.now(), updated: Date.now(), ...extra };
     loadDoc(id);
@@ -1403,7 +1468,7 @@
   docName.addEventListener("input", fitName);
   docName.addEventListener("input-fit", fitName);
   docName.addEventListener("input", () => {
-    docs[activeId].name = docName.value.trim() || "Dokumen tanpa judul";
+    docs[activeId].name = docName.value.trim() || L.t("Dokumen tanpa judul");
     document.title = docs[activeId].name + " | Lembar";
     persist();
   });
@@ -1437,7 +1502,7 @@
     }
     const tpl = e.target.closest("[data-template]");
     if (tpl) {
-      const names = { blank: "Dokumen tanpa judul", letter: "Surat resmi", report: "Laporan", minutes: "Notulen rapat" };
+      const names = { blank: L.t("Dokumen tanpa judul"), letter: L.t("Surat resmi"), report: L.t("Laporan"), minutes: L.t("Notulen rapat") };
       closeBackstage();
       newDoc(TEMPLATES[tpl.dataset.template](), names[tpl.dataset.template]);
       return;
@@ -1448,7 +1513,7 @@
     if (del) {
       e.stopPropagation();
       const d = docs[del.dataset.del];
-      if (!confirm(`Hapus "${d.name}" dari daftar? Tindakan ini tidak bisa dibatalkan.`)) return;
+      if (!L.confirm(`Hapus "${d.name}" dari daftar? Tindakan ini tidak bisa dibatalkan.`)) return;
       delete docs[del.dataset.del];
       if (del.dataset.del === activeId) {
         const next = sortedDocs()[0];
@@ -1468,7 +1533,7 @@
   const sortedDocs = () => Object.values(docs).sort((a, b) => b.updated - a.updated);
   function renderRecent() {
     const list = sortedDocs();
-    const fmt = (t) => new Date(t).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    const fmt = (t) => new Date(t).toLocaleString(L.locale, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
     $("#recentList").innerHTML = list.length ? list.map((d) => `
       <li data-open="${d.id}" class="${d.id === activeId ? "current" : ""}">
         <svg><use href="#i-size"/></svg>
@@ -1648,6 +1713,16 @@
     hasHF: () => !hfHeader.hidden && (hfHeader.innerText.trim() || hfFooter.innerText.trim())
   };
 
+  // =================== Bahasa ===================
+  document.addEventListener("lembar:lang", () => {
+    applyTheme();
+    updateWords();
+    updatePageStatus();
+    if (!backstage.hidden) renderRecent();
+    if (L.ai && L.ai.onLangChange) L.ai.onLangChange();
+    renderRuler();
+  });
+
   // =================== Init ===================
   async function init() {
     buildPalettes();
@@ -1667,7 +1742,7 @@
     document.execCommand("defaultParagraphSeparator", false, "p");
     setZoom(settings.zoom);
     selectTab("home");
-    if (!Object.keys(docs).length) newDoc(TEMPLATES.welcome(), "Selamat datang di Lembar");
+    if (!Object.keys(docs).length) newDoc(TEMPLATES.welcome(), L.t("Selamat datang di Lembar"));
     else loadDoc(docs[data.activeId] ? data.activeId : sortedDocs()[0].id);
     new ResizeObserver(updateBoundsSoon).observe(editor);
     if (L.ai) L.ai.init();

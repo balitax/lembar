@@ -90,8 +90,10 @@ L.exporters = (() => {
       return s;
     }
 
+    const RTL = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
     function textRuns(text, style) {
       if (!text) return [];
+      if (RTL.test(text)) style = { ...style, rightToLeft: true };
       if (!ctx.pageTokens || !/\{(hal|jml)\}/.test(text)) return [new D.TextRun({ ...style, text })];
       const out = [];
       text.split(/(\{hal\}|\{jml\})/).forEach((part) => {
@@ -153,6 +155,7 @@ L.exporters = (() => {
       const align = st.textAlign || el.getAttribute?.("align");
       const AL = { left: D.AlignmentType.LEFT, center: D.AlignmentType.CENTER, right: D.AlignmentType.RIGHT, justify: D.AlignmentType.JUSTIFIED };
       if (AL[align]) o.alignment = AL[align];
+      if (RTL.test(el.textContent || "")) o.bidirectional = true;   // paragraf Arab/Ibrani mengalir kanan-ke-kiri
       if (st.lineHeight) {
         const lh = parseFloat(st.lineHeight);
         if (lh && !st.lineHeight.endsWith("px") && !st.lineHeight.endsWith("pt")) o.spacing = { line: Math.round(lh * 240), lineRule: D.LineRuleType.AUTO };
@@ -524,7 +527,7 @@ ${hasHF ? `<div style="mso-element:header" id="h1"><p class="MsoHeader">${hdr}</
   function toHtml() {
     const d = L.doc, s = d.setup, m = s.margins;
     return `<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(d.name)}</title>
+<html lang="${L.i18n.lang}" dir="${L.i18n.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(d.name)}</title>
 <style>
 body { margin: 0; background: #ECEEF1; font: 11pt/1.15 Calibri, Carlito, "Segoe UI", Arial, sans-serif; color: #111; }
 main { max-width: ${s.widthCm}cm; margin: 24px auto; background: #fff; padding: ${m.top}cm ${m.right}cm ${m.bottom}cm ${m.left}cm; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.1); }

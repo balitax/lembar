@@ -19,6 +19,11 @@ Mendukung **Groq** (tier gratis), **OpenAI**, **Google Gemini**, **OpenRouter**,
 
 Key hanya disimpan di `chrome.storage.local` browser ini. Isi dokumen (atau teks terpilih) dikirim ke penyedia yang kamu pilih hanya saat kamu bertanya ke asisten.
 
+## Bahasa
+Antarmuka tersedia dalam **English** (default), **Bahasa Indonesia**, dan **العربية** (tata letak kanan-ke-kiri). Ganti lewat ikon globe di bilah judul; pilihan diingat di browser ini. Asisten AI membalas dalam bahasa antarmuka kecuali kamu menulis dalam bahasa lain. Template dokumen (surat, laporan, notulen) ikut berbahasa pilihan. Teks Arab di dokumen otomatis mengalir kanan-ke-kiri per paragraf, termasuk saat ekspor DOCX.
+
+Terjemahan ada di `js/i18n-data.js` (kunci = teks sumber berbahasa Indonesia). Teks yang belum ada di kamus tampil dalam Bahasa Indonesia.
+
 ## Fitur
 - **Beranda:** papan klip, Format Painter, font, ukuran, warna, sorotan, sub/superskrip, ubah huruf besar/kecil, list, indentasi, perataan, spasi baris, galeri gaya, Cari/Ganti.
 - **Sisipkan:** hentian halaman, tabel, gambar, garis, tautan, header & footer (`{hal}` nomor halaman, `{jml}` jumlah halaman), menu Nomor halaman (posisi dan format), daftar isi, tanggal, simbol.
